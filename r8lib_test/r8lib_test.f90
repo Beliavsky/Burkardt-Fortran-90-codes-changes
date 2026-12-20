@@ -18146,8 +18146,8 @@ subroutine r8vec2_sorted_unique_index_test ( )
 
   call i4vec_print ( unique_num, indx, '  Index of Unique Elements:' )
 
-  call r8vec_index_order ( unique_num, a1, indx )
-  call r8vec_index_order ( unique_num, a2, indx )
+  a1(1:unique_num) = a1(indx(1:unique_num))
+  a2(1:unique_num) = a2(indx(1:unique_num))
 
   call r8vec2_print ( unique_num, a1, a2, '  After Indexed Nonunique Deletion.' )
 
