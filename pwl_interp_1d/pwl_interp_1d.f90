@@ -64,12 +64,12 @@ subroutine pwl_basis_1d ( nd, xd, ni, xi, bk )
         t = ( xi(i) - xd(j-1) ) / ( xd(j) - xd(j-1) )
         bk(i,j) = t
 
-      else if ( xd(j-1) < xi(i) .and. xi(i) <= xd(j) ) then
+      else if ( xd(max(j-1,1)) < xi(i) .and. xi(i) <= xd(j) ) then
 
         t = ( xi(i) - xd(j-1) ) / ( xd(j) - xd(j-1) )
         bk(i,j) = t
 
-      else if ( xd(j) <= xi(i) .and. xi(i) < xd(j+1) ) then
+      else if ( xd(j) <= xi(i) .and. xi(i) < xd(min(j+1,nd)) ) then
 
         t = ( xi(i) - xd(j) ) / ( xd(j+1) - xd(j) )
         bk(i,j) = 1.0D+00 - t
