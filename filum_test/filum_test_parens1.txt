@@ -1,5 +1,0 @@
-(This is a file with (some) parentheses.
-In particular, it has (I think (I really do
-think) ) an excessive (number of left
-parentheses which won't show up (I hope) until
-we reach the end of the file...(How's that?)
