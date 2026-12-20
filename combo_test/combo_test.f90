@@ -1113,7 +1113,7 @@ subroutine gray_code_check_test ( )
 
   integer, parameter :: n = 5
 
-  integer ierror
+  logical check
   integer t(n)
   integer test
   
@@ -1134,8 +1134,8 @@ subroutine gray_code_check_test ( )
       t = (/ 1, 1, 1, 1, 1 /)
     end if
 
-    call gray_code_check ( n, t, ierror )
-    write ( *, '(6x,i2,2x,i2,2x,5(i2))' ) ierror, n, t(1:n)
+    call gray_code_check ( n, t, check )
+    write ( *, '(6x,l2,2x,i2,2x,5(i2))' ) check, n, t(1:n)
 
   end do
 
