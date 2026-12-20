@@ -79,6 +79,8 @@ subroutine r8gd_dif2_test ( )
   write ( *, '(a,i8)' ) '  Matrix order N            = ', n
   write ( *, '(a,i8)' ) '  Number of diagonals NDIAG = ', ndiag
 
+  offset(1:3) = (/ -1, 0, 1 /)
+
   call r8gd_dif2 ( n, ndiag, offset, a )
 
   call r8gd_print ( n, ndiag, offset, a, '  The R8GS second difference matrix:' )
