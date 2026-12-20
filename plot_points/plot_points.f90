@@ -200,6 +200,8 @@ program main
 !
 !  Command loop begins here.
 !
+  command = ' '
+
   do
 
     if ( command(1:1) /= '#' ) then
