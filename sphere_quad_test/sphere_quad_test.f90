@@ -66,7 +66,7 @@ subroutine test01 ( )
 
   integer e(3)
   real ( kind = rk ) exact
-  real ( kind = rk ), external :: polyterm_value_3d
+  external polyterm_value_3d
   real ( kind = rk ) h
   integer h_test
   integer i
@@ -201,7 +201,7 @@ subroutine test02 ( )
   integer e(3)
   real ( kind = rk ) error
   real ( kind = rk ) exact
-  real ( kind = rk ), external :: polyterm_value_3d
+  external polyterm_value_3d
   integer factor
   integer factor_log
   integer i
@@ -303,7 +303,7 @@ subroutine test03 ( )
   integer e(3)
   real ( kind = rk ) error
   real ( kind = rk ) exact
-  real ( kind = rk ), external :: polyterm_value_3d
+  external polyterm_value_3d
   integer factor
   integer factor_log
   integer i
@@ -405,7 +405,7 @@ subroutine test04 ( )
   integer e(3)
   real ( kind = rk ) error
   real ( kind = rk ) exact
-  real ( kind = rk ), external :: polyterm_value_3d
+  external polyterm_value_3d
   integer factor
   integer factor_log
   integer i
@@ -507,7 +507,7 @@ subroutine test05 ( )
   integer e(3)
   real ( kind = rk ) error
   real ( kind = rk ) exact
-  real ( kind = rk ), external :: polyterm_value_3d
+  external polyterm_value_3d
   integer factor
   integer factor_log
   integer i
