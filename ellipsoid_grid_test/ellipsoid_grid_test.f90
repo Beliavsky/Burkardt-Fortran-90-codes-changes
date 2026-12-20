@@ -80,7 +80,7 @@ subroutine ellipsoid_grid_test01 ( )
   c(3) = 1.5D+00
 
   write ( *, '(a)' ) ' '
-  write ( *, '(a)' ) '  We use N = ', n
+  write ( *, '(a,i8)' ) '  We use N = ', n
   write ( *, '(a,g14.6,a,g14.6,a,g14.6,a)' ) &
     '  Radius R = (', r(1), ',', r(2), ',', r(3), ')'
   write ( *, '(a,g14.6,a,g14.6,a,g14.6,a)' ) &

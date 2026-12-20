@@ -1429,7 +1429,7 @@ subroutine data_d_show ( m, n, x, j1, j2, rows, columns )
     write ( *, '(a)' ) ' '
     write ( *, '(a)' ) 'DATA_D_SHOW - Fatal error!'
     write ( *, '(a)' ) '  Illegal value of J1.'
-    write ( *, '(a)' ) '  J1 = ', j1
+    write ( *, '(a,i8)' ) '  J1 = ', j1
     stop
   end if
 
@@ -1437,7 +1437,7 @@ subroutine data_d_show ( m, n, x, j1, j2, rows, columns )
     write ( *, '(a)' ) ' '
     write ( *, '(a)' ) 'DATA_D_SHOW - Fatal error!'
     write ( *, '(a)' ) '  Illegal value of J2.'
-    write ( *, '(a)' ) '  J2 = ', j2
+    write ( *, '(a,i8)' ) '  J2 = ', j2
     stop
   end if
 

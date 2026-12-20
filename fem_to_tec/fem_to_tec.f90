@@ -606,8 +606,8 @@ subroutine fem_header_read ( node_coord_file_name, element_file_name, &
     if ( node_num2 /= node_num ) then
       write ( *, '(a)' ) ' '
       write ( *, '(a)' ) '  The number of nodes in the node coordinate '
-      write ( *, '(a)' ) '  file is ', node_num, ' but the number of nodes'
-      write ( *, '(a)' ) '  in the node data file is ', node_num2
+      write ( *, '(a,i8,a)' ) '  file is ', node_num, ' but the number of nodes'
+      write ( *, '(a,i8)' ) '  in the node data file is ', node_num2
       write ( *, '(a)' ) '  Because of this, no node data will be stored.'
       node_data_num = 0;
     end if

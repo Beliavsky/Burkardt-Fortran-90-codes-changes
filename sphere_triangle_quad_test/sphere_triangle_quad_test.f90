@@ -200,9 +200,9 @@ subroutine test02 ( )
   write ( *, '(a)' ) 'TEST02'
   write ( *, '(a)' ) '  Approximate an integral on a random spherical triangle.'
   write ( *, '(a)' ) ' '
-  write ( *, '(a)' ) '  QUAD_MC1 uses a Monte Carlo method with', n_mc1, ' points.'
-  write ( *, '(a)' ) '  QUAD_MC2 uses a Monte Carlo method with', n_mc2, ' points.'
-  write ( *, '(a)' ) '  QUAD_MC3 uses a Monte Carlo method with', n_mc3, ' points.'
+  write ( *, '(a,i8,a)' ) '  QUAD_MC1 uses a Monte Carlo method with', n_mc1, ' points.'
+  write ( *, '(a,i8,a)' ) '  QUAD_MC2 uses a Monte Carlo method with', n_mc2, ' points.'
+  write ( *, '(a,i8,a)' ) '  QUAD_MC3 uses a Monte Carlo method with', n_mc3, ' points.'
 !
 !  Choose three points at random to define a spherical triangle.
 !

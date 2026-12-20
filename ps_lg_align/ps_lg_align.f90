@@ -579,7 +579,7 @@ subroutine profile_score_print ( acid_code, acid_num, conserved, entropy, &
   write ( *, '(a)' ) 'Profile Score Print'
 
   write ( *, '(a)' ) ' '
-  write ( *, '(a)' ) '  Number of positions in profile = ', position_num
+  write ( *, '(a,i8)' ) '  Number of positions in profile = ', position_num
 
   write ( *, '(a)' ) ' '
   write ( *, '(a)' ) '  Pos Cons  Entropy       Gap_Open    Gap_Extend'
