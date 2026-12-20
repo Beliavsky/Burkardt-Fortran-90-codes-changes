@@ -76,6 +76,7 @@ subroutine i4_to_l4_test ( )
 
   integer i4
   logical l4
+  logical i4_to_l4
 
   write ( *, '(a)' ) ''
   write ( *, '(a)' ) 'I4_TO_L4_TEST'
@@ -86,7 +87,7 @@ subroutine i4_to_l4_test ( )
 
   do i4 = -5, +5
 
-    call i4_to_l4 ( i4, l4 )
+    l4 = i4_to_l4 ( i4 )
     write ( *, '(2x,i2,2x,l1)' ) i4, l4
 
   end do
