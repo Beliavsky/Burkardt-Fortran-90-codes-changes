@@ -3497,11 +3497,11 @@ subroutine circle_lune_area_by_angle_2d ( r, pc, theta1, theta2, area )
 
   return
 end
-subroutine circle_lune_area_by_height_2d ( r, h )
+subroutine circle_lune_area_by_height_2d ( r, h, area )
 
 !*****************************************************************************80
 !
-!! CIRCLE_LUNE_AREA_BY_ANGLE_2D returns the area of a circular lune in 2D.
+!! CIRCLE_LUNE_AREA_BY_HEIGHT_2D returns the area of a circular lune in 2D.
 !
 !  Discussion:
 !
@@ -31753,7 +31753,7 @@ subroutine string_2d ( nvec, p1, p2, string_num, order, string )
 !  Mark STRING so that each segment is alone.
 !
   order(1:nvec) = 0
-  string(1:nvec) = nvec + i
+  string(1:nvec) = (/ ( nvec + i, i = 1, nvec ) /)
 !
 !  Starting with the lowest numbered group of line segments,
 !  see if any higher numbered groups belong.
@@ -35829,7 +35829,7 @@ function triangle_orientation_2d ( t )
 
   return
 end
-subroutine triangle_orthocenter_2d ( t, pc )
+subroutine triangle_orthocenter_2d ( t, pc, flag )
 
 !*****************************************************************************80
 !
