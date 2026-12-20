@@ -438,7 +438,7 @@ subroutine i4int_to_r8int_test ( )
   write ( *, '(a)' ) ''
   write ( *, '(a)' ) 'i4int_to_r8int_test():'
   write ( *, '(a)' ) '  i4int_to_r8int() converts a value in an interval'
-  write ) *, '(a)' ) '  from an integer to a real;'
+  write ( *, '(a)' ) '  from an integer to a real;'
   write ( *, '(a)' ) ''
   write ( *, '(a,2i8)' ) '  Integer interval: ', ilo, ihi
   write ( *, '(a,2g14.6)' ) '  Real interval: ', rlo, rhi
