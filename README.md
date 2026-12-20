@@ -2,9 +2,11 @@
 
 This repository is a copy of [Burkardt-Fortran-90-codes](https://github.com/Beliavsky/Burkardt-Fortran-90-codes), an archive of [John Burkardt's Fortran 90 codes](https://people.sc.fsu.edu/~jburkardt/f_src/f_src.html), with corrections of bugs found by running the test programs. The archive itself is unchanged; this repository starts from its commit 76692c2 (20 February 2025) and adds 84 commits, one for each correction, so each can be read, tried and taken on its own.
 
-- All the changes at once: [`76692c2...main`](../../compare/76692c2...main)
+- All the changes at once: [`76692c2...23f6f03`](../../compare/76692c2...23f6f03)
 - One change: the commit links below, or `git show HASH`
 - To apply one to another copy of the codes: `git format-patch -1 HASH`, then `git am` or `patch -p1`
+
+Only the directories needed are kept: the 105 codes with corrections, each with its test program (`foo` and `foo_test`), and 8 more that those test programs use (`test_interp`, `test_interp_2d`, `test_interp_nd`, `test_lls`, `test_triangulation`, `timestamp`, `toms886`, `toms886_test`), 218 directories in all, so each test program here builds from this repository alone; the script `foo_test.sh` in a test directory names the libraries it links with. The other directories of the archive have no changes; they are removed in commit [7cd1c87](../../commit/7cd1c87) and remain in the history.
 
 The changes are kept as small as possible and in the style of the code around them: no modules, INTENT or other rewriting, only what each correction needs. Where a library has several copies of a routine (in other libraries or in test programs), all the copies are corrected in the same commit.
 
