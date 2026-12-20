@@ -15557,9 +15557,11 @@ subroutine dsvdc ( x, ldx, n, p, s, e, u, ldu, v, ldv, work, job, info )
 !
 !  Apply the transformation.
 !
-        if ( l <= nct .and. s(l) /= 0.0D+00 ) then
-           t = - ddot ( n-l+1, x(l,l), 1, x(l,j), 1 ) / x(l,l)
-           call daxpy ( n-l+1, t, x(l,l), 1, x(l,j), 1 )
+        if ( l <= nct ) then
+          if ( s(l) /= 0.0D+00 ) then
+             t = - ddot ( n-l+1, x(l,l), 1, x(l,j), 1 ) / x(l,l)
+             call daxpy ( n-l+1, t, x(l,l), 1, x(l,j), 1 )
+          end if
         end if
 !
 !  Place the L-th row of X into E for the
