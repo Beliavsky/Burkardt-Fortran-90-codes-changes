@@ -173,7 +173,6 @@ subroutine test02 ( )
   real ( kind = 8 ) exact
   real ( kind = 8 ) f(n)
   real ( kind = 8 ) q
-  integer ( kind = 4 ) seed
   real ( kind = 8 ) w(n)
   real ( kind = 8 ) x(n)
 
@@ -196,8 +195,7 @@ subroutine test02 ( )
 !
 !  Get random values.
 !
-  seed = 123456789
-  call r8vec_uniform_ab ( n, a, b, seed, x )
+  call r8vec_uniform_ab ( n, a, b, x )
 !
 !  Evaluate the function.
 !
