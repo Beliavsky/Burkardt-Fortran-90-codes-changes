@@ -32560,7 +32560,7 @@ subroutine kershawtri_matrix ( n, x, a )
 
   return
 end
-subroutine kershawtri_determinant ( n, x )
+subroutine kershawtri_determinant ( n, x, determ )
 
 !*****************************************************************************80
 !

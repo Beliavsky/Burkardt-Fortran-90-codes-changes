@@ -483,7 +483,7 @@ subroutine r8sr_zeros_test ( )
 !
 !  Set the matrix.
 !
-  call r8sr_zeros ( n, nz, row, col, diag, off, seed )
+  call r8sr_zeros ( n, nz, row, col, diag, off )
 !
 !  Print the matrix.
 !

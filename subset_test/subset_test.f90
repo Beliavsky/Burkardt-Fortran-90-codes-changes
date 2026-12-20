@@ -2018,7 +2018,7 @@ subroutine dec_add_test ( )
   btop = 438
   bbot = - 2
 
-  call dec_add ( atop, abot, btop, bbot, dec_digit, ctop, cbot, ierror )
+  call dec_add ( atop, abot, btop, bbot, dec_digit, ctop, cbot )
 
   write ( *, '(a)' ) ''
   write ( *, '(a,i8)' ) '  Number of decimal places is ', dec_digit
@@ -10565,7 +10565,7 @@ subroutine perm1_next2_test ( )
  
   do
 
-    call perm1_next2 ( n, p, done, iactiv, idir, invers )
+    call perm1_next2 ( n, p, done, invers )
  
     if ( done ) then
       exit
