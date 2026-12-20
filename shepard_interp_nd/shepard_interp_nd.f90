@@ -60,7 +60,7 @@ subroutine shepard_interp_nd ( m, nd, xd, zd, p, ni, xi, zi )
   real ( kind = rk ) s
   real ( kind = rk ) w(nd)
   real ( kind = rk ) xd(m,nd)
-  real ( kind = rk ) xi(m,nd)
+  real ( kind = rk ) xi(m,ni)
   integer z
   real ( kind = rk ) zd(nd)
   real ( kind = rk ) zi(ni)
