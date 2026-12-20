@@ -16109,7 +16109,10 @@ subroutine i4vec_merge_a ( na, a, nb, b, nc, c )
 
       do j = 1, nb2 - jb
         jb = jb + 1
-        if ( nc == 0 .or. d(nc) < b(jb) ) then
+        if ( nc == 0 ) then
+          nc = nc + 1
+          d(nc) = b(jb)
+        else if ( d(nc) < b(jb) ) then
           nc = nc + 1
           d(nc) = b(jb)
         end if
@@ -16125,7 +16128,10 @@ subroutine i4vec_merge_a ( na, a, nb, b, nc, c )
 
       do j = 1, na2 - ja
         ja = ja + 1
-        if ( nc == 0 .or. d(nc) < a(ja) ) then
+        if ( nc == 0 ) then
+          nc = nc + 1
+          d(nc) = a(ja)
+        else if ( d(nc) < a(ja) ) then
           nc = nc + 1
           d(nc) = a(ja)
         end if
@@ -16140,7 +16146,10 @@ subroutine i4vec_merge_a ( na, a, nb, b, nc, c )
     else if ( a(ja+1) <= b(jb+1) ) then
 
       ja = ja + 1
-      if ( nc == 0 .or. d(nc) < a(ja) ) then
+      if ( nc == 0 ) then
+        nc = nc + 1
+        d(nc) = a(ja)
+      else if ( d(nc) < a(ja) ) then
         nc = nc + 1
         d(nc) = a(ja)
       end if
@@ -16150,7 +16159,10 @@ subroutine i4vec_merge_a ( na, a, nb, b, nc, c )
     else
 
       jb = jb + 1
-      if ( nc == 0 .or. d(nc) < b(jb) ) then
+      if ( nc == 0 ) then
+        nc = nc + 1
+        d(nc) = b(jb)
+      else if ( d(nc) < b(jb) ) then
         nc = nc + 1
         d(nc) = b(jb)
       end if
