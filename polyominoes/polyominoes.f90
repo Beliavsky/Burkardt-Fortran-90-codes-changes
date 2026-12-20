@@ -622,7 +622,7 @@ subroutine polyomino_condense ( mp, np, p, mq, nq, q )
 !    Output, integer MQ, NQ, the number of rows and columns of the
 !    condensed polyomino.
 !
-!    Output, integer Q(MQ*NQ), the representation of the condensed
+!    Output, integer Q(MP*NP), the representation of the condensed
 !    polyomino.
 !
   implicit none
@@ -641,7 +641,7 @@ subroutine polyomino_condense ( mp, np, p, mq, nq, q )
   integer j_max
   integer j_min
   integer p(mp*np)
-  integer q(mq*nq)
+  integer q(mp*np)
 !
 !  Discard nonsense.
 !
