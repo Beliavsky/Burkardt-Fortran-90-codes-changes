@@ -18687,7 +18687,7 @@ function r8_choose ( n, k )
     arg = real ( n - k + 1, kind = rk )
     facnmk = r8_gamma_log ( arg )
 
-    value = real ( nint ( exp ( facn - fack - facnmk ) ), kind = rk )
+    value = anint ( exp ( facn - fack - facnmk ) )
 
   else if ( k == n-1 ) then
 
