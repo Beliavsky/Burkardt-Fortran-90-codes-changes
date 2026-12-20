@@ -347,8 +347,8 @@ subroutine normalize_test ( )
   write ( *, '(a)' ) '  of length N+2.'
 
   n = 5
-  allocate ( x(0:n+2) )
-  call random_number ( harvest = x(1:n+2) )
+  allocate ( x(0:n+1) )
+  call random_number ( harvest = x(0:n+1) )
   call r8vec_print ( n + 2, x, '  Initial X:' )
 
   x_norm = sum ( abs ( x(1:n) ) )
@@ -828,10 +828,12 @@ subroutine walker_build_test ( )
   n = 5
   allocate ( x(0:n+1) )
 
+  x(0) = 0.0D+00
   do i = 1, n
     x(i) = real ( i4_choose ( n - 1, i - 1 ), kind = rk ) &
          / real ( 2 ** ( n - 1 ), kind = rk )
   end do
+  x(n+1) = 0.0D+00
 
   call r8vec_print ( n + 2, x, &
     '  Binomial PDF (ignore first and last entries):' )
