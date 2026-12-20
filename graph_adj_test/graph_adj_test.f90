@@ -619,6 +619,7 @@ subroutine graph_adj_is_edge_connected_test ( )
 
   integer adj(nnode,nnode)
   integer result
+  logical is_connected
 
   write ( *, '(a)' ) ' '
   write ( *, '(a)' ) 'graph_adj_is_edge_connected_test():'
@@ -635,10 +636,10 @@ subroutine graph_adj_is_edge_connected_test ( )
 !
 !  Check connectedness.
 !
-  call graph_adj_is_edge_connected ( adj, nnode, result )
+  call graph_adj_is_edge_connected ( adj, nnode, is_connected )
 
   write ( *, '(a)' ) ' '
-  if ( result == 0 ) then
+  if ( .not. is_connected ) then
     write ( *, '(a)' ) '  The graph is NOT edgewise connected.'
   else
     write ( *, '(a)' ) '  The graph IS edgewise connected.'
