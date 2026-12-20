@@ -4009,13 +4009,13 @@ subroutine r8_fake_use ( x )
 !
 !  Input:
 !
-!    real ( kind = rk88 ) X, the variable to be "used".
+!    real ( kind = rk8 ) X, the variable to be "used".
 !
   implicit none
 
   integer, parameter :: rk8 = kind ( 1.0D+00 )
 
-  real ( kind = rk88 ) x
+  real ( kind = rk8 ) x
 
   if ( x /= x ) then
     write ( *, '(a)' ) '  r8_fake_use(): variable is NAN.'
