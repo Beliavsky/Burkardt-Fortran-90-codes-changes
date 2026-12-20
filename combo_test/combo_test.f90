@@ -6282,7 +6282,7 @@ subroutine subset_distance_test ( )
   call subset_random ( n, s2 )
   call i4vec_transpose_print ( n, s2, '  Subset S2:' )
 
-  call subset_distance ( n, s1, s2 )
+  call subset_distance ( n, s1, s2, distance )
   write ( *, '(a)' ) ''
   write ( *, '(a,i4)' ) '  Distance = ', distance
 
