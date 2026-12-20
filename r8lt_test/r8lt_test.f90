@@ -583,7 +583,8 @@ subroutine r8lt_sl_test ( )
 !
 !  Solve the linear system.
 !
-  call r8lt_sl ( n, a, b, x )
+  call r8lt_sl ( n, a, b )
+  x(1:n) = b(1:n)
 
   call r8vec_print ( n, x, '  Solution:' )
 
@@ -647,7 +648,8 @@ subroutine r8lt_slt_test ( )
 !
 !  Solve the linear system.
 !
-  call r8lt_slt ( n, a, b, x )
+  call r8lt_slt ( n, a, b )
+  x(1:n) = b(1:n)
 
   call r8vec_print ( n, x, '  Solution to transposed system:' )
 
