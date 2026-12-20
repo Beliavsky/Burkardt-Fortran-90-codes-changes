@@ -101,7 +101,14 @@ subroutine slap_dgmres_test ( )
 !  Determine the amount of storage needed for the matrix.
 !
   mode = 0
+  nelt = 0
+  allocate ( ia(0) )
+  allocate ( ja(0) )
+  allocate (  a(0) )
   call matset_triad ( n, mode, nelt, ia, ja, a )
+  deallocate ( ia )
+  deallocate ( ja )
+  deallocate ( a )
 
   write ( *, '(a)' ) ' '
   write ( *, '(a,i6)' ) '  Problem dimension N = ', n
