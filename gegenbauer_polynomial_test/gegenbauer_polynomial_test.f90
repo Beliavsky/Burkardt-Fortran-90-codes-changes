@@ -241,7 +241,7 @@ subroutine gegenbauer_polynomial_value_test ( )
 
   do
 
-    call gegenbauer_polynomial_values ( n_data, m, alpha, x, fx )
+    call gegenbauer_polynomial_values ( n_data, m, alpha, x(1), fx(1) )
 
     if ( n_data == 0 ) then
       exit
