@@ -123,6 +123,8 @@ subroutine test01 ( )
 !  Get the problem interval.
 !
     call p00_range ( prob, range )
+    xmin = range(1)
+    xmax = range(2)
     write ( *, '(a)' ) ' '
     write ( *, '(a)' ) '  We seek roots between'
     write ( *, '(2x,g14.6)' ) range(1)
