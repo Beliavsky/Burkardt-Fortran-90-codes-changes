@@ -198,6 +198,8 @@ subroutine enum ( m, n, rowsum, colsum, eval, ifault )
 !
   m2 = m
   n2 = n
+  rowsum2(1:m_max) = 0
+  colsum2(1:m_max) = 0
   rowsum2(1:m) = rowsum(1:m)
   colsum2(1:n) = colsum(1:n)
 !
