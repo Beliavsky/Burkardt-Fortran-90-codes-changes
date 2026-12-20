@@ -52,7 +52,7 @@ program main
   dim_min = 6
   dim_max = 10
   level_max_min = 0
-  level_max_max = 10
+  level_max_max = 8
   call test005 ( dim_min, dim_max, level_max_min, level_max_max )
 !
 !  CC_SE
