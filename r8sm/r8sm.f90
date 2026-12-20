@@ -1174,7 +1174,7 @@ subroutine r8sm_print_some ( m, n, a, u, v, ilo, jlo, ihi, jhi, title )
   integer j2lo
   integer jhi
   integer jlo
-  real ( kind = rk ) u(n)
+  real ( kind = rk ) u(m)
   real ( kind = rk ) v(n)
   character ( len = * ) title
 
