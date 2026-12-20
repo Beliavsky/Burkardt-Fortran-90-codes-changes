@@ -2955,6 +2955,9 @@ subroutine i4_mant ( x, s, j, k, l )
 !      1 <= (J/K) < 2,
 !      L is an integer.
 !
+!    J/K holds at most as many bits of the mantissa as an integer can,
+!    so for most X it is the mantissa rounded toward zero.
+!
 !    An I4 is an integer value.
 !
 !  Licensing:
@@ -3045,6 +3048,10 @@ subroutine i4_mant ( x, s, j, k, l )
     end if
 
     if ( xtemp == 0.0D+00 ) then
+      exit
+    end if
+
+    if ( huge ( k ) / 2 < k ) then
       exit
     end if
 
