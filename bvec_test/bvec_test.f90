@@ -459,7 +459,7 @@ subroutine bvec_uniform_test ( )
 
   integer, parameter :: n = 10
 
-  logical b(n)
+  integer b(n)
   integer i
 
   write ( *, '(a)' ) ' '
