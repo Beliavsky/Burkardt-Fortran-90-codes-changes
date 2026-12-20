@@ -80,7 +80,7 @@ program main
   x(1:4) = 0.0d+0
 
   write(*,40)
- 40   format(/16h sumsl on qdrtf )
+ 40   format(/' sumsl on qdrtf ')
 
   iv(1) = 12
   call sumsl(4, d, x, qdrtf, qdrtg, iv, liv, lv, v, uip,urp,qdrtf)
@@ -105,7 +105,7 @@ program main
 !
   x(1:4) = 0.0D+00
   write(*,70)
- 70   format(/16h humsl on qdrtf )
+ 70   format(/' humsl on qdrtf ')
 
   iv(1) = 12
   call humsl(4, d, x, qdrtf, qdrtgh, iv, liv, lv, v, uip,urp,qdrtf)

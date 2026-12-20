@@ -921,8 +921,8 @@ subroutine jdzo_test ( )
                     '----------------------------------'
   end do
 
-65    FORMAT(1X,I4,3X,A2,I4,2H -,I2,F14.8,3X,1H|,2X,I4, &
-              3X,A2,I4,2H -,I2,F14.8)
+65    FORMAT(1X,I4,3X,A2,I4,' -',I2,F14.8,3X,'|',2X,I4, &
+              3X,A2,I4,' -',I2,F14.8)
   return
 end
 subroutine sphj_test ( )

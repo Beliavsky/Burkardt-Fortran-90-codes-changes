@@ -16887,7 +16887,7 @@ subroutine xerabt(messg,nmessg)
             if (lkntrl.le.0) go to 40
 !              error number
                write (iunit,30) lerr
-   30          format (15h error number =,i10)
+   30          format (' error number =',i10)
    40       continue
    50    continue
 !        trace-back
@@ -16966,8 +16966,8 @@ subroutine xerabt(messg,nmessg)
             if (iunit.eq.0) iunit = i1mach(4)
 !           print table header
             write (iunit,10)
-   10       format (32h0          error message summary/ &
-            51h message start             nerr     level     count)
+   10       format ('0          error message summary'/ &
+            ' message start             nerr     level     count')
 !           print body of table
             do 20 i=1,10
                if (kount(i).eq.0) go to 30
@@ -16977,7 +16977,7 @@ subroutine xerabt(messg,nmessg)
    30       continue
 !           print number of other errors
             if (kountx.ne.0) write (iunit,40) kountx
-   40       format (41h0other errors not individually tabulated=,i10)
+   40       format ('0other errors not individually tabulated=',i10)
             write (iunit,50)
    50       format (1x)
    60    continue
