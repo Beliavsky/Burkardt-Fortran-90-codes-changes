@@ -629,7 +629,7 @@ subroutine bsplpp ( t, bcoef, n, k, scrtch, break, coef, l )
 !    Output, real ( kind = rk ) BREAK(L+1), the piecewise polynomial breakpoint 
 !    sequence.  BREAK contains the distinct points in the sequence T(K:N+1)
 ! 
-!    Output, real ( kind = rk ) COEF(K,N), with COEF(I,J) = (I-1)st derivative 
+!    Output, real ( kind = rk ) COEF(K,L), with COEF(I,J) = (I-1)st derivative 
 !    of the spline at BREAK(J) from the right.
 ! 
 !    Output, integer L, the number of polynomial pieces which 
@@ -646,7 +646,7 @@ subroutine bsplpp ( t, bcoef, n, k, scrtch, break, coef, l )
   real ( kind = rk ) bcoef(n)
   real ( kind = rk ) biatx(k)
   real ( kind = rk ) break(*)
-  real ( kind = rk ) coef(k,n)
+  real ( kind = rk ) coef(k,*)
   real ( kind = rk ) diff
   integer i
   integer j
