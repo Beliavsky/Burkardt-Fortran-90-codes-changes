@@ -1355,7 +1355,9 @@ subroutine rjbesl ( x, alpha, nb, b, ncalc )
 !
   else
 
-    b(1) = zero
+    if ( 1 <= nb ) then
+      b(1) = zero
+    end if
     ncalc = min ( nb, 0 ) - 1
 
   end if

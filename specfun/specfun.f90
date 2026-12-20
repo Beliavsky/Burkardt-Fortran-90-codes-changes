@@ -8603,7 +8603,9 @@ subroutine rjbesl ( x, alpha, nb, b, ncalc )
 !  Error return: X, NB, or ALPHA is out of range.
 !
   else
-    b(1) = 0.0D+00
+    if ( 1 <= nb ) then
+      b(1) = 0.0D+00
+    end if
     ncalc = min ( nb, 0 ) - 1
   end if
 
@@ -9697,7 +9699,9 @@ subroutine rybesl ( x, alpha, nb, by, ncalc )
 
   else
 
-    by(1) = 0.0D+00
+    if ( 1 <= nb ) then
+      by(1) = 0.0D+00
+    end if
     ncalc = min ( nb, 0 ) - 1
 
   end if
