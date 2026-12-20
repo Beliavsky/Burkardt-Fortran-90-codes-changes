@@ -6023,6 +6023,7 @@ subroutine npart_table ( n, npart, nmax, p )
   integer p(0:nmax,0:npart)
 
   p(0,0) = 1
+  p(0,1:npart) = 0
   p(1:n,0) = 0
 
   do i = 1, n
