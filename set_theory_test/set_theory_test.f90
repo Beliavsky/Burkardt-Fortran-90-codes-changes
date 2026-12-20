@@ -80,6 +80,7 @@ subroutine test01 ( )
   integer i
   logical b4set_is_member
   logical b4set_is_subset
+  integer t
   integer u
   integer u_numeric(n)
   integer w
@@ -192,7 +193,8 @@ subroutine test01 ( )
 
   y_numeric = (/ 4, 5, 6, 7 /)
   call i4vec_to_b4set ( y_num, y_numeric, n, y )
-  call b4set_union ( n, w, y, w )
+  call b4set_union ( n, w, y, t )
+  w = t
 
   call b4set_transpose_print ( n, w, '  W := W union [ 4, 5, 6, 7 ]:' )
 
@@ -405,6 +407,7 @@ subroutine test04 ( )
   integer i
   logical lset_is_member
   logical lset_is_subset
+  logical t(n)
   logical u(n)
   integer u_numeric(n)
   logical w(n)
@@ -510,7 +513,8 @@ subroutine test04 ( )
 
   y_numeric = (/ 16, 26, 36, 46 /)
   call i4vec_to_lset ( y_num, y_numeric, n, y )
-  call lset_union ( n, w, y, w )
+  call lset_union ( n, w, y, t )
+  w(1:n) = t(1:n)
 
   call lset_transpose_print ( n, w, '  W := W union [16, 26, 36, 46]:' )
 

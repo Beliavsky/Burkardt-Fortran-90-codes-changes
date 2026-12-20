@@ -246,15 +246,20 @@ subroutine b4set_complement ( n, a, b )
   integer a
   integer b
   integer i
+  integer t
   integer n
+
+  t = 0
 
   do i = 1, n
     if ( .not. btest ( a, i - 1 ) ) then
-      b = ibset ( b, i - 1 )
+      t = ibset ( t, i - 1 )
     else
-      b = ibclr ( b, i - 1 )
+      t = ibclr ( t, i - 1 )
     end if
   end do
+
+  b = t
 
   return
 end
@@ -301,15 +306,20 @@ subroutine b4set_complement_relative ( n, a, b, c )
   integer b
   integer c
   integer i
+  integer t
   integer n
+
+  t = 0
 
   do i = 1, n
     if (  btest ( a, i - 1 ) .and. .not. btest ( b, i - 1 ) ) then
-      c = ibset ( c, i - 1 )
+      t = ibset ( t, i - 1 )
     else
-      c = ibclr ( c, i - 1 )
+      t = ibclr ( t, i - 1 )
     end if
   end do
+
+  c = t
 
   return
 end
@@ -1234,15 +1244,20 @@ subroutine b4set_union ( n, a, b, c )
   integer b
   integer c
   integer i
+  integer t
   integer n
+
+  t = 0
 
   do i = 1, n
     if ( btest ( a, i - 1 ) .or. btest ( b, i - 1 ) ) then
-      c = ibset ( c, i - 1 )
+      t = ibset ( t, i - 1 )
     else
-      c = ibclr ( c, i - 1 )
+      t = ibclr ( t, i - 1 )
     end if
   end do
+
+  c = t
 
   return
 end
@@ -1341,15 +1356,20 @@ subroutine b4set_xor ( n, a, b, c )
   integer b
   integer c
   integer i
+  integer t
   integer n
+
+  t = 0
 
   do i = 1, n
     if ( btest ( a, i - 1 ) .neqv. btest ( b, i - 1 ) ) then
-      c = ibset ( c, i - 1 )
+      t = ibset ( t, i - 1 )
     else
-      c = ibclr ( c, i - 1 )
+      t = ibclr ( t, i - 1 )
     end if
   end do
+
+  c = t
 
   return
 end
