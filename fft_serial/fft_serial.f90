@@ -261,7 +261,7 @@ subroutine cfft2 ( n, x, y, w, sgn )
 !  Toggling switch for work array.
 !
   tgle = .true.
-  call step ( n, mj, x(1), x((n/2)*2+1), y(1), y(mj*2+1), w, sgn )
+  call step ( n, mj, x(1), x((n/2)*2+1), y(1), w, sgn )
 
   if ( n == 2 ) then
     return
@@ -272,10 +272,10 @@ subroutine cfft2 ( n, x, y, w, sgn )
     mj = mj * 2
 
     if ( tgle ) then
-      call step ( n, mj, y(1), y((n/2)*2+1), x(1), x(mj*2+1), w, sgn )
+      call step ( n, mj, y(1), y((n/2)*2+1), x(1), w, sgn )
       tgle = .false.
     else
-      call step ( n, mj, x(1), x((n/2)*2+1), y(1), y(mj*2+1), w, sgn )
+      call step ( n, mj, x(1), x((n/2)*2+1), y(1), w, sgn )
       tgle = .true.
     end if
 
@@ -288,7 +288,7 @@ subroutine cfft2 ( n, x, y, w, sgn )
   end if
 
   mj = n / 2
-  call step ( n, mj, x(1), x((n/2)*2+1), y(1), y(mj*2+1), w, sgn )
+  call step ( n, mj, x(1), x((n/2)*2+1), y(1), w, sgn )
 
   return
 end
@@ -389,7 +389,7 @@ function ggl ( seed )
 
   return
 end
-subroutine step ( n, mj, a, b, c, d, w, sgn )
+subroutine step ( n, mj, a, b, c, w, sgn )
 
 !*****************************************************************************80
 !
@@ -420,12 +420,11 @@ subroutine step ( n, mj, a, b, c, d, w, sgn )
 
   integer n
 
-  real ( kind = rk ) a(n)
+  real ( kind = rk ) a(*)
   real ( kind = rk ) ambr
   real ( kind = rk ) ambu
-  real ( kind = rk ) b(n)
-  real ( kind = rk ) c(n)
-  real ( kind = rk ) d(n)
+  real ( kind = rk ) b(*)
+  real ( kind = rk ) c(*)
   integer j
   integer ja
   integer jb
@@ -466,8 +465,8 @@ subroutine step ( n, mj, a, b, c, d, w, sgn )
       ambr = a((ja+k)*2+1) - b((jb+k)*2+1)
       ambu = a((ja+k)*2+2) - b((jb+k)*2+2)
 
-      d((jd+k)*2+1) = wjw(1) * ambr - wjw(2) * ambu
-      d((jd+k)*2+2) = wjw(2) * ambr + wjw(1) * ambu
+      c(mj2+(jd+k)*2+1) = wjw(1) * ambr - wjw(2) * ambu
+      c(mj2+(jd+k)*2+2) = wjw(2) * ambr + wjw(1) * ambu
 
     end do
   end do
