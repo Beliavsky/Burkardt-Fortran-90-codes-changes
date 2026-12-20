@@ -486,7 +486,7 @@ subroutine test06 ( )
   write ( *, '(a)' ) ' '
   write ( *, '(a,i8)' ) '  Rule =   ', rule
   write ( *, '(a,i8)' ) '  Degree = ', degree
-  write ( *, '(a,i8)' ) '  Order =  ', order
+  write ( *, '(a,i8)' ) '  Order =  ', order_num
 
   allocate ( w(1:order_num) )
   allocate ( xyz(1:3,1:order_num) )
