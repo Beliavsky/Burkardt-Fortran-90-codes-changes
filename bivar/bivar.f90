@@ -255,6 +255,9 @@ subroutine idbvip ( md, ncp, ndp, xd, yd, zd, nip, xi, yi, zi, iwk, wk )
     end if
 
   end if
+
+  nt = iwk(5)
+  nl = iwk(6)
 !
 !  Determine NCP points closest to each data point, for MD = 1.
 !
@@ -1047,7 +1050,7 @@ subroutine idlctn ( ndp, xd, yd, nt, ipt, nl, ipl, xii, yii, iti, iwk, wk)
   integer it0
   integer it0t3
   integer iti
-  integer itipv
+  integer, save :: itipv
   integer itsc
   integer iwk(18*ndp)
   integer jiwk
@@ -1057,7 +1060,7 @@ subroutine idlctn ( ndp, xd, yd, nt, ipt, nl, ipl, xii, yii, iti, iwk, wk)
   integer nl0
   integer nt0
   integer ntl
-  integer ntsc(9)
+  integer, save :: ntsc(9)
   integer ntsci
   real ( kind = rk ) side
   real ( kind = rk ) spdt
@@ -1077,8 +1080,8 @@ subroutine idlctn ( ndp, xd, yd, nt, ipt, nl, ipl, xii, yii, iti, iwk, wk)
   real ( kind = rk ) xii
   real ( kind = rk ) xmn
   real ( kind = rk ) xmx
-  real ( kind = rk ) xs1
-  real ( kind = rk ) xs2
+  real ( kind = rk ), save :: xs1
+  real ( kind = rk ), save :: xs2
   real ( kind = rk ) y0
   real ( kind = rk ) y1
   real ( kind = rk ) y2
@@ -1088,8 +1091,8 @@ subroutine idlctn ( ndp, xd, yd, nt, ipt, nl, ipl, xii, yii, iti, iwk, wk)
   real ( kind = rk ) yii
   real ( kind = rk ) ymn
   real ( kind = rk ) ymx
-  real ( kind = rk ) ys1
-  real ( kind = rk ) ys2
+  real ( kind = rk ), save :: ys1
+  real ( kind = rk ), save :: ys2
 
   save /idlc/
 
@@ -1115,6 +1118,7 @@ subroutine idlctn ( ndp, xd, yd, nt, ipt, nl, ipl, xii, yii, iti, iwk, wk)
       if ( nit/=0) go to 80
 
       nit = 1
+      itipv = 1
 !
 !  Divide the XY plane into nine rectangular sections.
 !
@@ -1737,7 +1741,7 @@ subroutine idptip ( xd, yd, zd, nt, ipt, nl, ipl, pdd, iti, xii, yii, zii )
   real ( kind = rk ) zv(3)
   real ( kind = rk ) zvv(3)
 
-  save /idpi/
+  save
 
   common/idpi/itpv
 
@@ -2272,6 +2276,9 @@ subroutine idsfft ( md, ncp, ndp, xd, yd, zd, nxi, nyi, xi, yi, zi, iwk, wk )
         end if
 
       end if
+
+      nt = iwk(5)
+      nl = iwk(6)
 !
 !  Determine NCP points closest to each data point, for MD = 1.
 !

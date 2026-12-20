@@ -252,6 +252,9 @@ subroutine idbvip ( md, ncp, ndp, xd, yd, zd, nip, xi, yi, zi, iwk, wk )
     end if
 
   end if
+
+  nt = iwk(5)
+  nl = iwk(6)
 !
 !  Determine NCP points closest to each data point, for MD = 1.
 !
@@ -273,7 +276,7 @@ subroutine idbvip ( md, ncp, ndp, xd, yd, zd, nip, xi, yi, zi, iwk, wk )
     nit = 0
     jwit = jwit0
 
-    itipv = 0
+    itipv = 1
     do iip = 1, nip0
       jwit = jwit + 1
       call idlctn ( ndp0, xd, yd, nt, iwk(jwipt), nl, iwk(jwipl), &
@@ -1067,7 +1070,7 @@ subroutine idcldp ( ndp, xd, yd, ncp, ipc )
   integer nl0
   integer nt0
   integer ntl
-  integer ntsc(9)
+  integer, save :: ntsc(9)
   integer ntsci
   real ( kind = rk ) side
   real ( kind = rk ) spdt
@@ -1087,8 +1090,8 @@ subroutine idcldp ( ndp, xd, yd, ncp, ipc )
   real ( kind = rk ) xii
   real ( kind = rk ) xmn
   real ( kind = rk ) xmx
-  real ( kind = rk ) xs1
-  real ( kind = rk ) xs2
+  real ( kind = rk ), save :: xs1
+  real ( kind = rk ), save :: xs2
   real ( kind = rk ) y0
   real ( kind = rk ) y1
   real ( kind = rk ) y2
@@ -1098,8 +1101,8 @@ subroutine idcldp ( ndp, xd, yd, ncp, ipc )
   real ( kind = rk ) yii
   real ( kind = rk ) ymn
   real ( kind = rk ) ymx
-  real ( kind = rk ) ys1
-  real ( kind = rk ) ys2
+  real ( kind = rk ), save :: ys1
+  real ( kind = rk ), save :: ys2
 
   save /idlc/
 
@@ -1744,7 +1747,7 @@ subroutine idcldp ( ndp, xd, yd, ncp, ipc )
   real ( kind = rk ) zv(3)
   real ( kind = rk ) zvv(3)
 
-  save /idpi/
+  save
 
   common/idpi/itpv
 
@@ -2274,6 +2277,9 @@ subroutine idcldp ( ndp, xd, yd, ncp, ipc )
         end if
 
       end if
+
+      nt = iwk(5)
+      nl = iwk(6)
 !
 !  Determine NCP points closest to each data point, for MD = 1.
 !
