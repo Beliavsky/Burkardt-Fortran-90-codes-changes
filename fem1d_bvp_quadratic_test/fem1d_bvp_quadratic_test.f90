@@ -2887,7 +2887,7 @@ subroutine test10 ( )
   integer ne
   integer ne1
   integer ne2
-  integer ne_plot(e_log_max+1)
+  integer ne_plot(0:e_log_max)
   character ( len = 255 ) output_filename
   real ( kind = rk ) r
   real ( kind = rk ), allocatable :: u(:)
