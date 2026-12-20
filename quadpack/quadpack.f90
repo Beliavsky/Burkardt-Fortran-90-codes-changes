@@ -8747,7 +8747,7 @@ function dqwgts ( x, a, b, alfa, beta, integr )
 !
   implicit none
 
-  real dqwgts
+  real ( kind = 8 ) dqwgts
   real ( kind = 8 ) a,alfa,b,beta,bmx,x,xma
   integer ( kind = 4 ) integr
 
