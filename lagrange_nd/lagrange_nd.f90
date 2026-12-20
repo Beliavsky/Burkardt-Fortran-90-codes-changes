@@ -3649,9 +3649,10 @@ subroutine polynomial_compress ( o1, c1, e1, o2, c2, e2 )
 !
 !    Output, integer ( kind = 4 ) O2, the "order" of the polynomial.
 !
-!    Output, real ( kind = rk ) C2(O2), the coefficients of the polynomial.
+!    Output, real ( kind = rk ) C2(*), the coefficients of the polynomial.
+!    C2 and E2 need room for O1 entries.
 !
-!    Output, integer ( kind = 4 ) E2(O2), the indices of the exponents of 
+!    Output, integer ( kind = 4 ) E2(*), the indices of the exponents of 
 !    the polynomial.
 !
   implicit none
@@ -3662,9 +3663,9 @@ subroutine polynomial_compress ( o1, c1, e1, o2, c2, e2 )
   integer ( kind = 4 ) o2
 
   real ( kind = rk ) c1(o1)
-  real ( kind = rk ) c2(o2)
+  real ( kind = rk ) c2(*)
   integer ( kind = 4 ) e1(o1)
-  integer ( kind = 4 ) e2(o2)
+  integer ( kind = 4 ) e2(*)
   integer ( kind = 4 ) get
   integer ( kind = 4 ) put
   real ( kind = rk ), parameter :: r8_epsilon_sqrt = 0.1490116119384766D-07
