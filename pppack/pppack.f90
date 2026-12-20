@@ -2662,6 +2662,7 @@ subroutine difequ ( mode, xx, v )
 !
     l = 1
     break(1) = 0.0D+00
+    break(2) = 1.0D+00
     coef(1:kpm) = 0.0D+00
     coef(1) = -1.0D+00
     coef(3) = 2.0D+00
@@ -3673,7 +3674,7 @@ subroutine knots ( break, l, kpm, m, t, n )
   integer k
   integer ll
   integer m
-  real ( kind = rk ) t(n+kpm)
+  real ( kind = rk ) t(l*(kpm-m)+m+kpm)
 
   k = kpm - m
   n = l * k + m
