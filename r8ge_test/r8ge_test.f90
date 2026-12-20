@@ -2088,6 +2088,7 @@ subroutine r8ge_sl_it_test ( )
 !
   x(1:n) = b(1:n)
 
+  job = 0
   call r8ge_sl ( n, alu, pivot, x, job )
 !
 !  Compute and print the residual.
