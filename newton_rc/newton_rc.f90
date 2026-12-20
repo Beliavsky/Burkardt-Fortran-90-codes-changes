@@ -86,7 +86,7 @@ subroutine newton_rc ( ido, n, x, fx )
   integer info
   integer, save :: j
   integer, parameter :: maxcall = 500
-  integer, save :: ncall
+  integer, save :: ncall = 0
   logical :: verbose = .false.
   real ( kind = rk ) x(n)
   real ( kind = rk ) xnrm
@@ -100,6 +100,9 @@ subroutine newton_rc ( ido, n, x, fx )
     return
   end if
 
+  if ( ido == 0 ) then
+    ncall = 0
+  end if
   ncall = ncall + 1
 
   if ( maxcall < ncall ) then
