@@ -841,7 +841,7 @@ subroutine uvwp_ethier ( a, d, n, x, y, z, t, u, v, w, p )
 !
 !    Input, real ( kind = rk ) X(N), Y(N), Z(N), the coordinates of the points.
 !
-!    Input, real ( kind = rk ) T, the time coordinate or coordinates.
+!    Input, real ( kind = rk ) T(N), the time coordinate or coordinates.
 !
 !    Output, real ( kind = rk ) U(N), V(N), W(N), P(N), the velocity components 
 !    and pressure at each of the points.
@@ -857,7 +857,7 @@ subroutine uvwp_ethier ( a, d, n, x, y, z, t, u, v, w, p )
   real ( kind = rk ) cyz(n)
   real ( kind = rk ) czx(n)
   real ( kind = rk ) d
-  real ( kind = rk ) e2t
+  real ( kind = rk ) e2t(n)
   real ( kind = rk ) ex(n)
   real ( kind = rk ) exy(n)
   real ( kind = rk ) ey(n)
@@ -868,7 +868,7 @@ subroutine uvwp_ethier ( a, d, n, x, y, z, t, u, v, w, p )
   real ( kind = rk ) sxy(n)
   real ( kind = rk ) syz(n)
   real ( kind = rk ) szx(n)
-  real ( kind = rk ) t
+  real ( kind = rk ) t(n)
   real ( kind = rk ) u(n)
   real ( kind = rk ) v(n)
   real ( kind = rk ) w(n)
