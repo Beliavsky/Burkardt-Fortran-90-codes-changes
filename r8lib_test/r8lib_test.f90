@@ -13797,6 +13797,7 @@ subroutine r8vec_mean_update_test ( )
 
 
 
+  mean_n = 0.0D+00
   do i = 1, n_max
 
     call random_number ( harvest = r )
@@ -16963,6 +16964,8 @@ subroutine r8vec_std_sample_update_test ( )
 
 
 
+  mean_n = 0.0D+00
+  std_n = 0.0D+00
   do i = 1, n_max
 
     call random_number ( harvest = r )
@@ -17028,6 +17031,8 @@ subroutine r8vec_std_update_test ( )
 
 
 
+  mean_n = 0.0D+00
+  std_n = 0.0D+00
   do i = 1, n_max
 
     call random_number ( harvest = r )
@@ -17621,6 +17626,8 @@ subroutine r8vec_variance_sample_update_test ( )
 
 
 
+  mean_n = 0.0D+00
+  variance_n = 0.0D+00
   do i = 1, n_max
 
     call random_number ( harvest = r )
@@ -17686,6 +17693,8 @@ subroutine r8vec_variance_update_test ( )
 
 
 
+  mean_n = 0.0D+00
+  variance_n = 0.0D+00
   do i = 1, n_max
 
     call random_number ( harvest = r )
