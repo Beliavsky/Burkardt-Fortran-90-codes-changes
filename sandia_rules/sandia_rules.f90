@@ -3494,7 +3494,7 @@ subroutine hc_compute_weights_from_points ( m, x, w )
   integer m
 
   integer j
-  real ( kind = rk ) w(m)
+  real ( kind = rk ) w(2*m)
   real ( kind = rk ) x(m)
 
   w(1) = 0.5D+00 * ( x(2) - x(1) )
