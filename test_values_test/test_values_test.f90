@@ -10247,7 +10247,13 @@ subroutine knapsack_values_test ( )
 !  First call returns value of n.
 !
     n = 0
+    allocate ( s(0) )
+    allocate ( v(0) )
+    allocate ( w(0) )
     call knapsack_values ( n_data, n, v, w, s, k )
+    deallocate ( s )
+    deallocate ( v )
+    deallocate ( w )
 
     if ( n == 0 ) then
       exit
