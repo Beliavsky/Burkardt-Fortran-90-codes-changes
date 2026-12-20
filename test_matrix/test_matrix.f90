@@ -41372,7 +41372,7 @@ subroutine ortega_eigenvalues ( n, u, v, d, lambda )
 !
 !  Output:
 !
-!    real ( kind = rk ) LAMBDA(N), the determinant.
+!    real ( kind = rk ) LAMBDA(N), the eigenvalues.
 !
   implicit none
 
@@ -41385,7 +41385,6 @@ subroutine ortega_eigenvalues ( n, u, v, d, lambda )
   real ( kind = rk ) u(n)
   real ( kind = rk ) v(n)
 
-  call r8_fake_use ( lambda(1) )
   call r8_fake_use ( u(1) )
   call r8_fake_use ( v(1) )
 
