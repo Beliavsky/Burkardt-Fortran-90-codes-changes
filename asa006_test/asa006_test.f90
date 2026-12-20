@@ -110,6 +110,11 @@ subroutine test01 ( )
     write ( *, '(a,i8)' ) '  Matrix order N = ', n
     write ( *, '(a,i8)' ) '  Maxtrix nullity NULLTY = ', nullty
 
+    if ( ifault /= 0 ) then
+      write ( *, '(a,i8)' ) '  CHOLESKY failed, IFAULT = ', ifault
+      cycle
+    end if
+
     k = 0
     do j = 1, n
       do i = 1, j
@@ -212,6 +217,11 @@ subroutine test02 ( )
     write ( *, '(a)' ) ' '
     write ( *, '(a,i8)' ) '  Matrix order N = ', n
     write ( *, '(a,i8)' ) '  Maxtrix nullity NULLTY = ', nullty
+
+    if ( ifault /= 0 ) then
+      write ( *, '(a,i8)' ) '  CHOLESKY failed, IFAULT = ', ifault
+      cycle
+    end if
 
     k = 0
     do j = 1, n
@@ -320,6 +330,11 @@ subroutine test03 ( )
     write ( *, '(a,i8)' ) '  Matrix order N = ', n
     write ( *, '(a,i8)' ) '  Maxtrix nullity NULLTY = ', nullty
     write ( *, '(a,g14.6)' ) '  Matrix determinant DET = ', det
+
+    if ( ifault /= 0 ) then
+      write ( *, '(a,i8)' ) '  SUBCHL failed, IFAULT = ', ifault
+      cycle
+    end if
 
     k = 0
     do j = 1, n
