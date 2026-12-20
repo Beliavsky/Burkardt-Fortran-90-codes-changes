@@ -4789,7 +4789,7 @@ subroutine ksubset_random ( k, n, a )
 
   integer n
 
-  integer a(n)
+  integer a(k)
   integer i
   integer i4_uniform_ab
   integer k
