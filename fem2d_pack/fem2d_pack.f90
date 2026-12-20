@@ -15205,7 +15205,7 @@ subroutine sphere_grid_q9_element ( nelemx, nelemy, element_node )
   integer base1
   integer base2
   integer element
-  integer element_node(element_order,4*nelemx*nelemy-2*nelemx+2)
+  integer element_node(element_order,nelemx*nelemy)
   integer i
   integer j
 
@@ -15860,7 +15860,7 @@ subroutine sphere_grid_t3_element ( nelemx, nelemy, element_node )
   integer base1
   integer base2
   integer element
-  integer element_node(element_order,nelemx*nelemy)
+  integer element_node(element_order,2*nelemx*(nelemy-1))
   integer i
   integer j
   integer ne
@@ -15890,7 +15890,7 @@ subroutine sphere_grid_t3_element ( nelemx, nelemy, element_node )
       if ( j == 1 ) then
         sw = 1
         se = 1
-      else if ( j == nelemx ) then
+      else if ( j == nelemy ) then
         nw = base1 + nelemx
         ne = base1 + nelemx
       end if
@@ -16186,7 +16186,7 @@ subroutine sphere_grid_t6_element ( nelemx, nelemy, element_node )
   integer c
   integer e
   integer element
-  integer element_node(element_order,4*nelemx*nelemy-2*nelemx+2)
+  integer element_node(element_order,2*nelemx*(nelemy-1))
   integer i
   integer j
   integer n
