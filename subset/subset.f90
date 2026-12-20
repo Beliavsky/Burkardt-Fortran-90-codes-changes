@@ -27762,7 +27762,7 @@ function rat_width ( a, b )
 !  If the fraction is negative, a minus sign will be prepended to the
 !  numerator.
 !
-  if ( a * b < 0 ) then
+  if ( ( a < 0 .and. 0 < b ) .or. ( 0 < a .and. b < 0 ) ) then
     value = value + 1
     ten_pow = ten_pow * 10
   end if
