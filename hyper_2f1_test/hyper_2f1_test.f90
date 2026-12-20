@@ -66,7 +66,7 @@ subroutine hyper_2f1_real_test ( )
   complex ( kind = ck ) cc
   real ( kind = rk ) fx1
   real ( kind = rk ) fx2
-  real ( kind = rk ) hyper_2f1
+  complex ( kind = ck ) hyper_2f1
   integer n_data
   real ( kind = rk ) x
   complex ( kind = ck ) z
@@ -89,7 +89,7 @@ subroutine hyper_2f1_real_test ( )
     bc = b
     cc = c
     z = x
-    fx2 = hyper_2f1 ( ac, bc, cc, z )
+    fx2 = real ( hyper_2f1 ( ac, bc, cc, z ), kind = rk )
 
     write ( *, '(a)' ) ''
     write ( *, '(a,f8.4,2x,f8.4,2x,f8.4,2x,f8.4)' ) &
