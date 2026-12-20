@@ -1031,7 +1031,7 @@
 !***END PROLOGUE  ISDBCG
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, ITOL, ITMAX
-      INTEGER ITER, IERR, IUNIT, IWORK(1)
+      INTEGER ITER, IERR, IUNIT, IWORK(*)
       DOUBLE PRECISION B(N), X(N), A(NELT), TOL, ERR, R(N), Z(N), P(N)
       DOUBLE PRECISION RR(N), ZZ(N), PP(N), DZ(N), RWORK(*)
       DOUBLE PRECISION AK, BK, BNRM, SOLNRM
@@ -4316,9 +4316,9 @@
 !***END PROLOGUE  ISDCGS
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, ITOL, ITMAX
-      INTEGER ITER, IERR, IUNIT, IWORK(1)
+      INTEGER ITER, IERR, IUNIT, IWORK(*)
       DOUBLE PRECISION B(N), X(N), A(NELT), TOL, ERR, R(N), R0(N), P(N)
-      DOUBLE PRECISION Q(N), U(N), V1(N), V2(N), RWORK(1)
+      DOUBLE PRECISION Q(N), U(N), V1(N), V2(N), RWORK(*)
       DOUBLE PRECISION AK, BK, BNRM, SOLNRM
       COMMON /SOLBLK/ SOLN(1)
       EXTERNAL MATVEC, MSOLVE
@@ -5709,7 +5709,7 @@
 !LLL. OPTIMIZE
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER LDA, N
-      DOUBLE PRECISION A(LDA,1), B(1), Q(1)
+      DOUBLE PRECISION A(LDA,*), B(*), Q(*)
 !
 !         Local Variables.
 !
@@ -5976,7 +5976,7 @@
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, LL, LDHES, KMP
       DOUBLE PRECISION VNEW, V, HES, SNORMW
-      DIMENSION VNEW(1), V(N,1), HES(LDHES,1)
+      DIMENSION VNEW(*), V(N,*), HES(LDHES,*)
 !
 !         Internal variables.
 !
@@ -7767,7 +7767,7 @@
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, ITOL, ITMAX
       INTEGER ITER, IUNIT, IWORK(10)
-      DOUBLE PRECISION B(N), X(N), A(N), TOL, ERR, RWORK(1)
+      DOUBLE PRECISION B(N), X(N), A(N), TOL, ERR, RWORK(*)
       EXTERNAL DSMV, DSLI
       PARAMETER(LOCRB=1,LOCIB=11)
 !
@@ -11086,7 +11086,7 @@
 !***END PROLOGUE  DSDI
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, IWORK(10)
-      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(1)
+      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(*)
 !
 !         Determine where the inverse of the diagonal
 !         is in the work array and then scale by it.
@@ -11124,7 +11124,7 @@
 !***END PROLOGUE  DSLI
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, IWORK(10)
-      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(1)
+      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(*)
 !***FIRST EXECUTABLE STATEMENT  DSLI
 !
       NEL = IWORK(1)
@@ -11410,7 +11410,7 @@
 !***ROUTINES CALLED  (NONE)
 !***END PROLOGUE  SLLTI2
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
-      INTEGER N, NEL, IEL(NEL), JEL(1)
+      INTEGER N, NEL, IEL(NEL), JEL(*)
       DOUBLE PRECISION B(N), X(N), EL(NEL), DINV(N)
 !
 !         solve  l*y = b,  storing result in x.
@@ -11483,7 +11483,7 @@
 !***END PROLOGUE  DSLUI
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, IWORK(10)
-      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(1)
+      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(*)
 !
 !         Pull out the locations of the arrays holding the ILU
 !         factorization.
@@ -11653,8 +11653,8 @@
 !***ROUTINES CALLED  (NONE)
 !***END PROLOGUE  DSLUI2
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
-      INTEGER N, IL(1), JL(1), IU(1), JU(1)
-      DOUBLE PRECISION B(N), X(N), L(1), DINV(N), U(1)
+      INTEGER N, IL(*), JL(*), IU(*), JU(*)
+      DOUBLE PRECISION B(N), X(N), L(*), DINV(N), U(*)
 !
 !         Solve  L*Y = B,  storing result in X, L stored by rows.
 !***FIRST EXECUTABLE STATEMENT  DSLUI2
@@ -11722,7 +11722,7 @@
 !***END PROLOGUE  DSLUTI
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, IWORK(10)
-      DOUBLE PRECISION B(N), X(N), A(N), RWORK(1)
+      DOUBLE PRECISION B(N), X(N), A(N), RWORK(*)
 !
 !         Pull out the pointers to the L, D and U matricies and call
 !         the workhorse routine.
@@ -11958,7 +11958,7 @@
 !***END PROLOGUE  DSMMTI
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
       INTEGER N, NELT, IA(NELT), JA(NELT), ISYM, IWORK(10)
-      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(1)
+      DOUBLE PRECISION B(N), X(N), A(NELT), RWORK(*)
 !
 !         Pull out the locations of the arrays holding the ILU
 !         factorization.
@@ -12124,8 +12124,8 @@
 !***ROUTINES CALLED  (NONE)
 !***END PROLOGUE  DSMMI2
       IMPLICIT DOUBLE PRECISION(A-H,O-Z)
-      INTEGER N, IL(1), JL(1), IU(1), JU(1)
-      DOUBLE PRECISION B(N), X(N), L(1), DINV(N), U(N)
+      INTEGER N, IL(*), JL(*), IU(*), JU(*)
+      DOUBLE PRECISION B(N), X(N), L(*), DINV(N), U(N)
 !
 !         Solve  L*Y = B,  storing result in X, L stored by rows.
 !***FIRST EXECUTABLE STATEMENT  DSMMI2
@@ -13290,7 +13290,7 @@
 !       CY(LY+I*INCY), WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N,
 !       AND LY IS DEFINED IN A SIMILAR WAY USING INCY.
 !
-      COMPLEX CX(1),CY(1),CA
+      COMPLEX CX(*),CY(*),CA
 !
       CANORM = ABS(REAL(CA)) + ABS(AIMAG(CA))
       IF(N.LE.0.OR.CANORM.EQ.0.E0) RETURN
@@ -13320,7 +13320,7 @@
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      COMPLEX CX(1),CY(1)
+      COMPLEX CX(*),CY(*)
 !
       IF(N .LE. 0)RETURN
       IF(INCX.EQ.INCY.AND.INCX.GT.0) GO TO 20
@@ -13349,7 +13349,7 @@
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      COMPLEX CX(1),CY(1)
+      COMPLEX CX(*),CY(*)
 !
       CDOTC = (0.,0.)
       IF(N .LE. 0)RETURN
@@ -13379,7 +13379,7 @@
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      COMPLEX CX(1),CY(1)
+      COMPLEX CX(*),CY(*)
 !
       CDOTU = (0.,0.)
       IF(N .LE. 0)RETURN
@@ -13427,7 +13427,7 @@
 !     REPLACE COMPLEX CX BY COMPLEX CA*CX.
 !     FOR I = 0 TO N-1, REPLACE CX(1+I*INCX) WITH  CA * CX(1+I*INCX)
 !
-      COMPLEX CA,CX(1)
+      COMPLEX CA,CX(*)
 !
       IF(N .LE. 0) RETURN
       NS = N*INCX
@@ -13442,7 +13442,7 @@
 !     REPLACE COMPLEX CX BY (SINGLE PRECISION SA) * (COMPLEX CX)
 !     FOR I = 0 TO N-1, REPLACE CX(1+I*INCX) WITH  SA * CX(1+I*INCX)
 !
-      COMPLEX CX(1)
+      COMPLEX CX(*)
       REAL    SA
 !
       IF(N .LE. 0) RETURN
@@ -13460,7 +13460,7 @@
 !     WHERE LX = 1 IF INCX .GT. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      COMPLEX CX(1),CY(1),CTEMP
+      COMPLEX CX(*),CY(*),CTEMP
 !
       IF(N .LE. 0)RETURN
       IF(INCX.EQ.INCY.AND.INCX.GT.0) GO TO 20
@@ -13491,7 +13491,7 @@
 !     RETURNS SUM OF MAGNITUDES OF DOUBLE PRECISION DX.
 !     DASUM = SUM FROM 0 TO N-1 OF DABS(DX(1+I*INCX))
 !
-      DOUBLE PRECISION DX(1)
+      DOUBLE PRECISION DX(*)
       DASUM = 0.D0
       IF(N.LE.0)RETURN
       IF(INCX.EQ.1)GOTO 20
@@ -13530,7 +13530,7 @@
 !       DY(LY+I*INCY), WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N,
 !       AND LY IS DEFINED IN A SIMILAR WAY USING INCY.
 !
-      DOUBLE PRECISION DX(1),DY(1),DA
+      DOUBLE PRECISION DX(*),DY(*),DA
       IF(N.LE.0.OR.DA.EQ.0.D0) RETURN
       IF(INCX.EQ.INCY) IF(INCX-1) 5,20,60
     5 CONTINUE
@@ -13585,7 +13585,7 @@
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      DOUBLE PRECISION DX(1),DY(1)
+      DOUBLE PRECISION DX(*),DY(*)
       IF(N.LE.0)RETURN
       IF(INCX.EQ.INCY) IF(INCX-1) 5,20,60
     5 CONTINUE
@@ -13643,7 +13643,7 @@
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      DOUBLE PRECISION DX(1),DY(1)
+      DOUBLE PRECISION DX(*),DY(*)
       DDOT = 0.D0
       IF(N.LE.0)RETURN
       IF(INCX.EQ.INCY) IF(INCX-1) 5,20,60
@@ -13692,7 +13692,7 @@
       END
       DOUBLE PRECISION FUNCTION DNRM2 ( N, DX, INCX)
       INTEGER          NEXT
-      DOUBLE PRECISION   DX(1), CUTLO, CUTHI, HITEST, SUM, XMAX,ZERO,ONE
+      DOUBLE PRECISION   DX(*), CUTLO, CUTHI, HITEST, SUM, XMAX,ZERO,ONE
       DATA   ZERO, ONE /0.0D0, 1.0D0/
 !
 !     EUCLIDEAN NORM OF THE N-VECTOR STORED IN DX() WITH STORAGE
@@ -13820,7 +13820,7 @@
 !     DX(LX+I*INCX), I = 0 TO N-1, WHERE LX = 1 IF INCX .GE. 0, ELSE
 !     LX = (-INCX)*N, AND SIMILARLY FOR DY USING LY AND INCY.
       DOUBLE PRECISION DX,DY,DC,DS,ZERO,ONE,W,Z
-      DIMENSION DX(1),DY(1)
+      DIMENSION DX(*),DY(*)
 !
       DATA ZERO,ONE/0.D0,1.D0/
       IF(N .LE. 0 .OR. (DS .EQ. ZERO .AND. DC .EQ. ONE)) GO TO 40
@@ -13948,7 +13948,7 @@
 !
       DOUBLE PRECISION DFLAG,DH12,DH22,DX,TWO,Z,DH11,DH21, &
        DPARAM,DY,W,ZERO
-      DIMENSION DX(1),DY(1),DPARAM(5)
+      DIMENSION DX(*),DY(*),DPARAM(5)
       DATA ZERO,TWO/0.D0,2.D0/
 !
       DFLAG=DPARAM(1)
@@ -14210,7 +14210,7 @@
 !     REPLACE DOUBLE PRECISION DX BY DOUBLE PRECISION DA*DX.
 !     FOR I = 0 TO N-1, REPLACE DX(1+I*INCX) WITH  DA * DX(1+I*INCX)
 !
-      DOUBLE PRECISION DA,DX(1)
+      DOUBLE PRECISION DA,DX(*)
       IF(N.LE.0)RETURN
       IF(INCX.EQ.1)GOTO 20
 !
@@ -14251,7 +14251,7 @@
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      REAL SX(1),SY(1)
+      REAL SX(*),SY(*)
 !
       DSDOT = 0.D0
       IF(N .LE. 0)RETURN
@@ -14281,7 +14281,7 @@
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      DOUBLE PRECISION DX(1),DY(1),DTEMP1,DTEMP2,DTEMP3
+      DOUBLE PRECISION DX(*),DY(*),DTEMP1,DTEMP2,DTEMP3
       IF(N.LE.0)RETURN
       IF(INCX.EQ.INCY) IF(INCX-1) 5,20,60
     5 CONTINUE
@@ -14347,7 +14347,7 @@
 !     ICAMAX = FIRST I, I = 1 TO N, TO MINIMIZE
 !        ABS(REAL(CX(1-INCX+I*INCX))) + ABS(IMAG(CX(1-INCX+I*INCX)))
 !
-      COMPLEX CX(1)
+      COMPLEX CX(*)
 !
       ICAMAX = 0
       IF(N.LE.0) RETURN
@@ -14370,7 +14370,7 @@
 !     FIND SMALLEST INDEX OF MAXIMUM MAGNITUDE OF DOUBLE PRECISION DX.
 !     IDAMAX =  FIRST I, I = 1 TO N, TO MINIMIZE  ABS(DX(1-INCX+I*INCX))
 !
-      DOUBLE PRECISION DX(1),DMAX,XMAG
+      DOUBLE PRECISION DX(*),DMAX,XMAG
       IDAMAX = 0
       IF(N.LE.0) RETURN
       IDAMAX = 1
@@ -14408,7 +14408,7 @@
 !     FIND SMALLEST INDEX OF MAXIMUM MAGNITUDE OF SINGLE PRECISION SX.
 !     ISAMAX =  FIRST I, I = 1 TO N, TO MINIMIZE  ABS(SX(1-INCX+I*INCX))
 !
-      REAL SX(1),SMAX,XMAG
+      REAL SX(*),SMAX,XMAG
       ISAMAX = 0
       IF(N.LE.0) RETURN
       ISAMAX = 1
@@ -14446,7 +14446,7 @@
 !     RETURNS SUM OF MAGNITUDES OF SINGLE PRECISION SX.
 !     SASUM = SUM FROM 0 TO N-1 OF  ABS(SX(1+I*INCX))
 !
-      REAL SX(1)
+      REAL SX(*)
       SASUM = 0.0E0
       IF(N.LE.0)RETURN
       IF(INCX.EQ.1)GOTO 20
@@ -14485,7 +14485,7 @@
 !       SY(LY+I*INCY), WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N,
 !       AND LY IS DEFINED IN A SIMILAR WAY USING INCY.
 !
-      REAL SX(1),SY(1),SA
+      REAL SX(*),SY(*),SA
       IF(N.LE.0.OR.SA.EQ.0.E0) RETURN
       IF(INCX.EQ.INCY) IF(INCX-1) 5,20,60
     5 CONTINUE
@@ -14539,7 +14539,7 @@
 !     CASUM = SUM FROM 0 TO N-1 OF ABS(REAL(CX(1+I*INCX))) +
 !             ABS(IMAG(CX(1+I*INCX)))
 !
-      COMPLEX CX(1)
+      COMPLEX CX(*)
 !
       SCASUM=0.
       IF(N .LE. 0) RETURN
@@ -14640,7 +14640,7 @@ end
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      REAL SX(1),SY(1)
+      REAL SX(*),SY(*)
       IF(N.LE.0)RETURN
       IF(INCX.EQ.INCY) IF(INCX-1) 5,20,60
     5 CONTINUE
@@ -14698,7 +14698,7 @@ end
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      REAL SX(1),SY(1)
+      REAL SX(*),SY(*)
       SDOT = 0.0E0
       IF(N.LE.0)RETURN
       IF(INCX.EQ.INCY) IF(INCX-1)5,20,60
@@ -14752,7 +14752,7 @@ end
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      REAL              SX(1),SY(1),SB
+      REAL              SX(*),SY(*),SB
       DOUBLE PRECISION DSDOT
 !
       DSDOT = DBLE(SB)
@@ -14780,7 +14780,7 @@ end
       END
       REAL FUNCTION SNRM2 ( N, SX, INCX)
       INTEGER          NEXT
-      REAL   SX(1),  CUTLO, CUTHI, HITEST, SUM, XMAX, ZERO, ONE
+      REAL   SX(*),  CUTLO, CUTHI, HITEST, SUM, XMAX, ZERO, ONE
       DATA   ZERO, ONE /0.0E0, 1.0E0/
 !
 !     EUCLIDEAN NORM OF THE N-VECTOR STORED IN SX() WITH STORAGE
@@ -14908,7 +14908,7 @@ end
 !     SX(LX+I*INCX), I = 0 TO N-1, WHERE LX = 1 IF INCX .GE. 0, ELSE
 !     LX = (-INCX)*N, AND SIMILARLY FOR SY USING LY AND INCY.
       REAL             SX,SY,SC,SS,ZERO,ONE,W,Z
-      DIMENSION SX(1),SY(1)
+      DIMENSION SX(*),SY(*)
 !
       DATA ZERO,ONE/0.E0,1.E0/
       IF(N .LE. 0 .OR. (SS .EQ. ZERO .AND. SC .EQ. ONE)) GO TO 40
@@ -15032,7 +15032,7 @@ end
 !       (SH21  SH22),   (SH21  1.E0),   (-1.E0 SH22),   (0.E0  1.E0).
 !     SEE  SROTMG FOR A DESCRIPTION OF DATA STORAGE IN SPARAM.
 !
-      DIMENSION SX(1),SY(1),SPARAM(5)
+      DIMENSION SX(*),SY(*),SPARAM(5)
       DATA ZERO,TWO/0.E0,2.E0/
 !
       SFLAG=SPARAM(1)
@@ -15291,7 +15291,7 @@ end
 !     REPLACE SINGLE PRECISION SX BY SINGLE PRECISION SA*SX.
 !     FOR I = 0 TO N-1, REPLACE SX(1+I*INCX) WITH  SA * SX(1+I*INCX)
 !
-      REAL SA,SX(1)
+      REAL SA,SX(*)
       IF(N.LE.0)RETURN
       IF(INCX.EQ.1)GOTO 20
 !
@@ -15331,7 +15331,7 @@ end
 !     WHERE LX = 1 IF INCX .GE. 0, ELSE LX = (-INCX)*N, AND LY IS
 !     DEFINED IN A SIMILAR WAY USING INCY.
 !
-      REAL SX(1),SY(1),STEMP1,STEMP2,STEMP3
+      REAL SX(*),SY(*),STEMP1,STEMP2,STEMP3
       IF(N.LE.0)RETURN
       IF(INCX.EQ.INCY) IF(INCX-1) 5,20,60
     5 CONTINUE
@@ -15401,7 +15401,7 @@ end
 !            = 1      for addition
 !            = 2      for subtraction
 !
-      real    v(1), x(1), y(1)
+      real    v(*), x(*), y(*)
 !
       n = nn
       if(icode.eq.2) go to 20
@@ -15473,7 +15473,7 @@ end
 !                incy   - displacement between elements of sy. (input)
 !                         (= incyy) see incx
 !
-      real               sy(1), sx(1), saa
+      real               sy(*), sx(*), saa
 !                                  first executable statement
       n    = nn
       sa   = saa
