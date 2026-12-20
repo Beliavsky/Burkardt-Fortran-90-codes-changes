@@ -874,7 +874,7 @@ subroutine correlation_pentaspherical ( n, rho, rho0, c )
 
   do i = 1, n
 
-    rhohat = min ( abs ( rho(i) ) / rho0, 1.0 )
+    rhohat = min ( abs ( rho(i) ) / rho0, 1.0D+00 )
 
     c(i) = 1.0D+00 - 1.875D+00 * rhohat + 1.25D+00 * rhohat ** 3 &
       - 0.375D+00 * rhohat ** 5
