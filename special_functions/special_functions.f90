@@ -1676,7 +1676,7 @@ subroutine cchg ( a, b, z, chg )
         a = a + 1.0D+00
       end if
 
-      if ( cdabs ( z ) < 20.0D+00 + abs ( b ) .or. a < 0.0D+00 ) then
+      if ( abs ( z ) < 20.0D+00 + abs ( b ) .or. a < 0.0D+00 ) then
 
         chg = cmplx ( 1.0D+00, 0.0D+00, kind = ck )
         crg = cmplx ( 1.0D+00, 0.0D+00, kind = ck )
@@ -11412,7 +11412,7 @@ subroutine fcszo ( kf, nt, zo )
       zgd = ( zd - zq * zfd ) / zp
       z = z - zfd / zgd
       w0 = w
-      w = cdabs ( z )
+      w = abs ( z )
 
       if ( abs ( ( w - w0 ) / w ) <= 1.0D-12 ) then
         exit
