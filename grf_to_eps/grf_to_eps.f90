@@ -1541,7 +1541,7 @@ subroutine ps_color_line ( action, r, g, b )
     call ps_setting_real ( 'GET', 'LINE_GREEN', g_old )
     call ps_setting_real ( 'GET', 'LINE_BLUE', b_old )
 
-    if ( istack <= nstack ) then
+    if ( istack < nstack ) then
       istack = istack + 1
       r_stack(istack) = r_old
       g_stack(istack) = g_old

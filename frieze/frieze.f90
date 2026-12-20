@@ -1462,14 +1462,14 @@ subroutine ps_color_line ( action, r, g, b )
   character ( len = * ) action
   real ( kind = rk8 ) b
   real ( kind = rk8 ) b_old
-  real ( kind = rk8 ) b_stack(nstack)
+  real ( kind = rk8 ), save :: b_stack(nstack)
   real ( kind = rk8 ) g
   real ( kind = rk8 ) g_old
-  real ( kind = rk8 ) g_stack(nstack)
+  real ( kind = rk8 ), save :: g_stack(nstack)
   integer, save :: istack = 0
   real ( kind = rk8 ) r
   real ( kind = rk8 ) r_old
-  real ( kind = rk8 ) r_stack(nstack)
+  real ( kind = rk8 ), save :: r_stack(nstack)
   logical s_eqi
 
   if ( s_eqi ( action, 'SET' ) ) then
@@ -1499,7 +1499,7 @@ subroutine ps_color_line ( action, r, g, b )
     call ps_setting_real ( 'GET', 'LINE_GREEN', g_old )
     call ps_setting_real ( 'GET', 'LINE_BLUE', b_old )
 
-    if ( istack <= nstack ) then
+    if ( istack < nstack ) then
       istack = istack + 1
       r_stack(istack) = r_old
       g_stack(istack) = g_old
