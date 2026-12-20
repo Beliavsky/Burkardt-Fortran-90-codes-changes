@@ -128,7 +128,7 @@ subroutine test01 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_01 ( dim_num, point_num, cluster_num, it_max, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -239,7 +239,7 @@ subroutine test02 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_02 ( dim_num, point_num, cluster_num, it_max, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -351,7 +351,7 @@ subroutine test03 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call kmeans_01 ( dim_num, point_num, cluster_num, it_max, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -463,7 +463,7 @@ subroutine test04 ( )
   call cluster_initialize_1 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call kmeans_02 ( dim_num, point_num, cluster_num, it_max, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -574,7 +574,7 @@ subroutine test05 ( )
   call cluster_initialize_1 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call kmeans_03 ( dim_num, point_num, cluster_num, it_max, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -690,7 +690,7 @@ subroutine test06 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_01 ( dim_num, point_num, cluster_num, it_max_h, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -819,7 +819,7 @@ subroutine test07 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_01 ( dim_num, point_num, cluster_num, it_max_h, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -950,7 +950,7 @@ subroutine test08 ( )
 !
 !  Initialize the clusters.
 !
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_01 ( dim_num, point_num, cluster_num, it_max_h, it_num, point, &
     cluster, cluster_center, cluster_population, cluster_energy )
@@ -1107,7 +1107,7 @@ subroutine test09 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_w_01 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
@@ -1254,7 +1254,7 @@ subroutine test10 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_w_02 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
@@ -1401,7 +1401,7 @@ subroutine test11 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call kmeans_w_01 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
@@ -1548,7 +1548,7 @@ subroutine test12 ( )
   call cluster_initialize_1 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call kmeans_w_03 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
@@ -1690,7 +1690,7 @@ subroutine test13 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_w_01 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
@@ -1832,7 +1832,7 @@ subroutine test14 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call hmeans_w_02 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
@@ -1974,7 +1974,7 @@ subroutine test15 ( )
   call cluster_initialize_5 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call kmeans_w_01 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
@@ -2116,7 +2116,7 @@ subroutine test16 ( )
   call cluster_initialize_1 ( dim_num, point_num, cluster_num, point, &
     cluster_center )
 
-  cluster(1:cluster_num) = 0
+  cluster(1:point_num) = 0
 
   call kmeans_w_03 ( dim_num, point_num, cluster_num, it_max, it_num, &
     point, weight, cluster, cluster_center, cluster_population, &
