@@ -6321,7 +6321,9 @@ subroutine rybesl ( x, alpha, nb, by, ncalc )
 !  Now have first one or two Y's
 !
     by(1) = ya
-    by(2) = ya1
+    if ( 2 <= nb ) then
+      by(2) = ya1
+    end if
 
     if (ya1 == zero) then
 
@@ -6331,7 +6333,7 @@ subroutine rybesl ( x, alpha, nb, by, ncalc )
 
       aye = one + alpha
       twobyx = two/ex
-      ncalc = 2
+      ncalc = min ( nb, 2 )
 
       do i = 3, nb
 
