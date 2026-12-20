@@ -157,7 +157,8 @@ subroutine graph_arc_complement_test ( )
   write ( *, '(a)' ) '  graph_arc_complement() computes the complement'
   write ( *, '(a)' ) '  of a graph described by its edge array;'
 
-  call graph_arc_example_diamond ( inode, jnode, maxedge, nedge, nnode, x, y, z )
+  call graph_arc_example_diamond ( inode, jnode, maxedge, nedge, x, y, z )
+  nnode = 10
  
   write ( *, '(a)' ) ' '
   write ( *, '(a,i8)' ) '  Number of edges in original graph is ', nedge
@@ -305,7 +306,8 @@ subroutine graph_arc_edge_sort_test ( )
   write ( *, '(a)' ) 'graph_arc_edge_sort_test():'
   write ( *, '(a)' ) '  graph_arc_edge_sort() sorts the edge array of a graph.'
 
-  call graph_arc_example_diamond ( inode, jnode, maxedge, nedge, nnode, x, y, z )
+  call graph_arc_example_diamond ( inode, jnode, maxedge, nedge, x, y, z )
+  nnode = 10
  
   write ( *, '(a)' ) ' '
   write ( *, '(a,i8)' ) '  Number of edges in original graph is ', nedge

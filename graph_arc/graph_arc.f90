@@ -1958,7 +1958,7 @@ subroutine graph_arc_euler_circ_next ( nedge, inode, jnode, circuit, stack, &
   integer circuit(nedge)
   integer inode(nedge)
   integer, save :: indx = 0
-  integer iwork(nedge)
+  integer, allocatable, save :: iwork(:)
   integer jnode(nedge)
   integer, save :: k = 0
   logical more
@@ -1971,6 +1971,10 @@ subroutine graph_arc_euler_circ_next ( nedge, inode, jnode, circuit, stack, &
     k = 0
     more = .true.
     nstack = 0
+    if ( allocated ( iwork ) ) then
+      deallocate ( iwork )
+    end if
+    allocate ( iwork(nedge) )
   end if
  
   do
@@ -2039,8 +2043,6 @@ subroutine graph_arc_example_diamond ( inode, jnode, maxedge, nedge, &
 !    in the EDGE array.  MAXEDGE should be at least 20.
 !
 !    Output, integer NEDGE, the number of edges, which is 20.
-!
-!    Output, integer NNODE, the number of nodes, which is 10.
 !
 !    Output, real ( kind = rk ) X(10), Y(10), Z(10), the 
 !    locations for the nodes.
