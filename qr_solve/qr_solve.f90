@@ -2598,7 +2598,7 @@ subroutine svd_solve ( m, n, a, b, x )
 !  that should be ignored.  This is a reasonable attempt to avoid such 
 !  problems, although in general, the user might wish to control the tolerance.
 !
-  smax = maxval ( sdiag(1:n) )
+  smax = maxval ( sdiag(1:min(m,n)) )
   if ( smax <= epsilon ( smax ) ) then
     smax = 1.0D+00
   end if
