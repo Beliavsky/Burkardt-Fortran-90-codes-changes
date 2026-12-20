@@ -158,7 +158,7 @@ subroutine test01 ( test )
   allocate ( point_new(1:dim_num,1:n) )
   allocate ( sample(1:dim_num,1:sample_num) )
 
-  call p00_sample ( test, dim_num, n, seed, point )
+  call p00_sample ( test, dim_num, n, point )
 
   call r8mat_transpose_print_some ( dim_num, n, point, &
     1, 1, 2, 10, '  Initial points (first 10 only)' )
@@ -171,7 +171,7 @@ subroutine test01 ( test )
 !
   do iteration = 1, iteration_max
 
-    call p00_sample ( test, dim_num, sample_num, seed, sample )
+    call p00_sample ( test, dim_num, sample_num, sample )
 !
 !  Find the nearest cell generator.
 !
@@ -328,7 +328,7 @@ subroutine test02 ( test )
 
   point(1:dim_num,1:fixed_num) = fixed(1:dim_num,1:fixed_num)
 
-  call p00_sample ( test, dim_num, n-fixed_num, seed, &
+  call p00_sample ( test, dim_num, n-fixed_num, &
     point(1:dim_num,fixed_num+1:n) )
 
   call r8mat_transpose_print_some ( dim_num, n, point, &
@@ -342,7 +342,7 @@ subroutine test02 ( test )
 !
   do iteration = 1, iteration_max
 
-    call p00_sample ( test, dim_num, sample_num, seed, sample )
+    call p00_sample ( test, dim_num, sample_num, sample )
 !
 !  Find the nearest cell generator.
 !
@@ -497,7 +497,7 @@ subroutine test03 ( test )
 !
 !  Get starting values.
 !
-  call p00_sample ( test, dim_num, n, seed, point )
+  call p00_sample ( test, dim_num, n, point )
 
   call r8mat_transpose_print_some ( dim_num, n, point, &
     1, 1, 2, 10, '  Initial points (first 10 only)' )
@@ -512,7 +512,7 @@ subroutine test03 ( test )
 !
 !  Get sample points from a "slightly enlarged" region.
 !
-    call p00_sample_h1 ( test, dim_num, sample_num, h, seed, sample )
+    call p00_sample_h1 ( test, dim_num, sample_num, h, sample )
 !
 !  Find the nearest cell generator.
 !
@@ -712,7 +712,7 @@ subroutine test04 ( test )
 
   point(1:dim_num,1:fixed_num) = fixed(1:dim_num,1:fixed_num)
 
-  call p00_sample ( test, dim_num, n-fixed_num, seed, &
+  call p00_sample ( test, dim_num, n-fixed_num, &
     point(1:dim_num,fixed_num+1:n) )
 
   call r8mat_transpose_print_some ( dim_num, n, point, &
@@ -728,7 +728,7 @@ subroutine test04 ( test )
 !
 !  Get sample points from a "slightly enlarged" region.
 !
-    call p00_sample_h1 ( test, dim_num, sample_num, h, seed, sample )
+    call p00_sample_h1 ( test, dim_num, sample_num, h, sample )
 !
 !  Find the nearest cell generator.
 !
@@ -958,7 +958,7 @@ subroutine test05 ( test )
 !  Get sample points from a "slightly enlarged" region.
 !
     h = 0.05D+00
-    call p00_sample_h1 ( test, dim_num, sample_num, h, seed, sample )
+    call p00_sample_h1 ( test, dim_num, sample_num, h, sample )
 !
 !  Find the nearest cell generator.
 !
