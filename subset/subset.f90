@@ -3665,6 +3665,9 @@ subroutine dec_to_rat ( mantissa, exponent, rat_top, rat_bot )
 !
 !    A rational value is represented by RAT_TOP / RAT_BOT.
 !
+!    If 10^(-EXPONENT) is too large for an integer, the last digits of
+!    MANTISSA are dropped, so the rational value is an approximation.
+!
 !  Licensing:
 !
 !    This code is distributed under the MIT license.
@@ -3687,9 +3690,11 @@ subroutine dec_to_rat ( mantissa, exponent, rat_top, rat_bot )
 
   integer, parameter :: rk = kind ( 1.0D+00 )
 
+  integer e
   integer gcd
   integer exponent
   integer i4_gcd
+  integer i4_huge
   integer mantissa
   integer rat_bot
   integer rat_top
@@ -3702,7 +3707,12 @@ subroutine dec_to_rat ( mantissa, exponent, rat_top, rat_bot )
     rat_bot = 1
   else
     rat_top = mantissa
-    rat_bot = 10**( - exponent )
+    e = - exponent
+    do while ( real ( i4_huge ( ), kind = rk ) < 10.0D+00 ** e )
+      rat_top = rat_top / 10
+      e = e - 1
+    end do
+    rat_bot = 10 ** e
     gcd = i4_gcd ( rat_top, rat_bot )
     rat_top = rat_top / gcd
     rat_bot = rat_bot / gcd
