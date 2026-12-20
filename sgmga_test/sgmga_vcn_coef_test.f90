@@ -83,7 +83,7 @@ subroutine sgmga_vcn_coef_tests ( )
 
   dim_num = 2
   allocate ( importance(1:dim_num) )
-  importance(1:dim) = (/ 2.0D+00, 1.0D+00 /)
+  importance(1:dim_num) = (/ 2.0D+00, 1.0D+00 /)
   allocate ( level_weight(1:dim_num) )
   call sgmga_importance_to_aniso ( dim_num, importance, level_weight )
   level_max_min = 0
