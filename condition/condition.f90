@@ -613,17 +613,15 @@ subroutine condition_sample1 ( n, a, m, cond )
   integer i
   integer m
   real ( kind = rk ) r8vec_norm_l1
-  integer seed
   real ( kind = rk ) x(n)
   real ( kind = rk ) x_norm
 
   a_norm = 0.0D+00
   ainv_norm = 0.0D+00
-  seed = 123456789
 
   do i = 1, m
 
-    call r8vec_uniform_unit ( n, seed, x )
+    call r8vec_uniform_unit ( n, x )
     x_norm = r8vec_norm_l1 ( n, x )
     ax = matmul ( a, x )
     ax_norm = r8vec_norm_l1 ( n, ax )

@@ -366,6 +366,8 @@ subroutine test02 ( prob )
   integer prob
   real ( kind = rk ), allocatable :: xd(:)
   real ( kind = rk ), allocatable :: xi(:)
+  real ( kind = rk ) r8vec_max
+  real ( kind = rk ) r8vec_min
   real ( kind = rk ) xmax
   real ( kind = rk ) xmin
   real ( kind = rk ), allocatable :: xy(:,:)
@@ -422,8 +424,8 @@ subroutine test02 ( prob )
 !  Create interp file.
 !
   ni = 501
-  call r8vec_min ( nd, xd, xmin )
-  call r8vec_max ( nd, xd, xmax )
+  xmin = r8vec_min ( nd, xd )
+  xmax = r8vec_max ( nd, xd )
   allocate ( xi(1:ni) )
   allocate ( yi(1:ni) )
   call r8vec_linspace ( ni, xmin, xmax, xi )
