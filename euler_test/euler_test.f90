@@ -181,13 +181,13 @@ subroutine humps_deriv ( x, y, yp )
   integer, parameter :: rk = kind ( 1.0D+00 )
 
   real ( kind = rk ) x
-  real ( kind = rk ) y
-  real ( kind = rk ) yp
+  real ( kind = rk ) y(1)
+  real ( kind = rk ) yp(1)
 
-  call r8_fake_use ( y )
+  call r8_fake_use ( y(1) )
 
-  yp = - 2.0D+00 * ( x - 0.3D+00 ) / ( ( x - 0.3D+00 )**2 + 0.01D+00 )**2 &
-       - 2.0D+00 * ( x - 0.9D+00 ) / ( ( x - 0.9D+00 )**2 + 0.04D+00 )**2
+  yp(1) = - 2.0D+00 * ( x - 0.3D+00 ) / ( ( x - 0.3D+00 )**2 + 0.01D+00 )**2 &
+          - 2.0D+00 * ( x - 0.9D+00 ) / ( ( x - 0.9D+00 )**2 + 0.04D+00 )**2
 
   return
 end
