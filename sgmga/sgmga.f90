@@ -737,29 +737,29 @@ subroutine sgmga_point ( dim_num, level_weight, level_max, rule, growth, np, &
       allocate ( points(1:order) )
 
       if ( rule(dim) == 1 ) then
-        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index), &
+        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 2 ) then
-        call fejer2_compute_points_np ( order, np(dim), p(p_index), points )
+        call fejer2_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 3 ) then
-        call patterson_lookup_points_np ( order, np(dim), p(p_index), points )
+        call patterson_lookup_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 4 ) then
-        call legendre_compute_points_np ( order, np(dim), p(p_index), points )
+        call legendre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 5 ) then
-        call hermite_compute_points_np ( order, np(dim), p(p_index), points )
+        call hermite_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 6 ) then
-        call gen_hermite_compute_points_np ( order, np(dim), p(p_index), &
+        call gen_hermite_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 7 ) then
-        call laguerre_compute_points_np ( order, np(dim), p(p_index), points )
+        call laguerre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 8 ) then
-        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index), &
+        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 9 ) then
-        call jacobi_compute_points_np ( order, np(dim), p(p_index), points )
+        call jacobi_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 10 ) then
         call hermite_genz_keister_lookup_points_np ( order, np(dim), &
-          p(p_index), points )
+          p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 11 ) then
         write ( *, '(a)' ) ' '
         write ( *, '(a)' ) 'SGMGA_POINT - Fatal error!'
@@ -914,34 +914,34 @@ subroutine sgmga_product_weight ( dim_num, order_1d, order_nd, rule, &
 
     if ( rule(dim) == 1 ) then
       call clenshaw_curtis_compute_weights_np ( order_1d(dim), &
-        np(dim), p(p_index), weight_1d )
+        np(dim), p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 2 ) then
       call fejer2_compute_weights_np ( order_1d(dim), np(dim), &
-        p(p_index), weight_1d )
+        p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 3 ) then
       call patterson_lookup_weights_np ( order_1d(dim), np(dim), &
-        p(p_index), weight_1d )
+        p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 4 ) then
       call legendre_compute_weights_np ( order_1d(dim), np(dim), &
-       p(p_index), weight_1d )
+       p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 5 ) then
       call hermite_compute_weights_np ( order_1d(dim), np(dim), &
-        p(p_index), weight_1d )
+        p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 6 ) then
       call gen_hermite_compute_weights_np ( order_1d(dim), np(dim), &
-        p(p_index), weight_1d )
+        p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 7 ) then
-      call laguerre_compute_weights_np ( order_1d(dim), np(dim), p(p_index), &
+      call laguerre_compute_weights_np ( order_1d(dim), np(dim), p(p_index:p_index+np(dim)-1), &
         weight_1d )
     else if ( rule(dim) == 8 ) then
       call gen_laguerre_compute_weights_np ( order_1d(dim), np(dim), &
-        p(p_index), weight_1d )
+        p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 9 ) then
-      call jacobi_compute_weights_np ( order_1d(dim), np(dim), p(p_index), &
+      call jacobi_compute_weights_np ( order_1d(dim), np(dim), p(p_index:p_index+np(dim)-1), &
         weight_1d )
     else if ( rule(dim) == 10 ) then
       call hermite_genz_keister_lookup_weights_np ( order_1d(dim), np(dim), &
-        p(p_index), weight_1d )
+        p(p_index:p_index+np(dim)-1), weight_1d )
     else if ( rule(dim) == 11 ) then
       write ( *, '(a)' ) ' '
       write ( *, '(a)' ) 'SGMGA_PRODUCT_WEIGHT - Fatal error!'
@@ -1227,29 +1227,29 @@ subroutine sgmga_size ( dim_num, level_weight, level_max, rule, growth, &
       allocate ( points(1:order) )
 
       if ( rule(dim) == 1 ) then
-        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index), &
+        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 2 ) then
-        call fejer2_compute_points_np ( order, np(dim), p(p_index), points )
+        call fejer2_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 3 ) then
-        call patterson_lookup_points_np ( order, np(dim), p(p_index), points )
+        call patterson_lookup_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 4 ) then
-         call legendre_compute_points_np ( order, np(dim), p(p_index), points )
+         call legendre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 5 ) then
-        call hermite_compute_points_np ( order, np(dim), p(p_index), points )
+        call hermite_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 6 ) then
-        call gen_hermite_compute_points_np ( order, np(dim), p(p_index), &
+        call gen_hermite_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 7 ) then
-        call laguerre_compute_points_np ( order, np(dim), p(p_index), points )
+        call laguerre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 8 ) then
-        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index), &
+        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 9 ) then
-        call jacobi_compute_points_np ( order, np(dim), p(p_index), points )
+        call jacobi_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 10 ) then
         call hermite_genz_keister_lookup_points_np ( order, np(dim), &
-          p(p_index), points )
+          p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 11 ) then
         write ( *, '(a)' ) ' '
         write ( *, '(a)' ) 'SGMGA_SIZE - Fatal error!'
@@ -1745,29 +1745,29 @@ subroutine sgmga_unique_index ( dim_num, level_weight, level_max, rule, &
       allocate ( points(1:order) )
 
       if ( rule(dim) == 1 ) then
-        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index), &
+        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 2 ) then
-        call fejer2_compute_points_np ( order, np(dim), p(p_index), points )
+        call fejer2_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 3 ) then
-        call patterson_lookup_points_np ( order, np(dim), p(p_index), points )
+        call patterson_lookup_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 4 ) then
-        call legendre_compute_points_np ( order, np(dim), p(p_index), points )
+        call legendre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 5 ) then
-        call hermite_compute_points_np ( order, np(dim), p(p_index), points )
+        call hermite_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 6 ) then
-        call gen_hermite_compute_points_np ( order, np(dim), p(p_index), &
+        call gen_hermite_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 7 ) then
-        call laguerre_compute_points_np ( order, np(dim), p(p_index), points )
+        call laguerre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 8 ) then
-        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index), &
+        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), &
           points )
       else if ( rule(dim) == 9 ) then
-        call jacobi_compute_points_np ( order, np(dim), p(p_index), points )
+        call jacobi_compute_points_np ( order, np(dim), p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 10 ) then
         call hermite_genz_keister_lookup_points_np ( order, np(dim), &
-          p(p_index), points )
+          p(p_index:p_index+np(dim)-1), points )
       else if ( rule(dim) == 11 ) then
         write ( *, '(a)' ) ' '
         write ( *, '(a)' ) 'SGMGA_UNIQUE_INDEX - Fatal error!'
