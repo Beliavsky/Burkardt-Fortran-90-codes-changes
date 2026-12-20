@@ -430,7 +430,7 @@ subroutine digraph_arc_euler_circ_next ( nedge, inode, jnode, circuit, stack, &
   integer circuit(nedge)
   integer inode(nedge)
   integer, save :: indx = 0
-  integer iwork(nedge)
+  integer, allocatable, save :: iwork(:)
   integer jnode(nedge)
   integer, save :: k = 0
   logical lwork(nedge)
@@ -444,6 +444,10 @@ subroutine digraph_arc_euler_circ_next ( nedge, inode, jnode, circuit, stack, &
     k = 0
     more = .true.
     nstack = 0
+    if ( allocated ( iwork ) ) then
+      deallocate ( iwork )
+    end if
+    allocate ( iwork(nedge) )
   end if
  
   do
