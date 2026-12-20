@@ -1386,7 +1386,9 @@ subroutine dmpl ( n, m, indx )
 !
   call random_number ( harvest = rn )
 
-  indx(1) = int ( rn * real ( n, kind = rk ) ) + 1
+  if ( 1 <= m ) then
+    indx(1) = int ( rn * real ( n, kind = rk ) ) + 1
+  end if
 
 !VD$ NOCONCUR
 
