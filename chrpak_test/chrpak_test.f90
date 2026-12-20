@@ -214,7 +214,7 @@ program main
   call s_skip_set_test ( )
   call s_sort_a_test ( )
   call s_split_test ( )
-  call s_tab_blanks ( )
+  call s_tab_blanks_test ( )
   call s_to_c4_test ( )
   call s_to_caesar_test ( )
   call s_to_digits_test ( )
@@ -768,7 +768,7 @@ subroutine ch_count_file_add_test ( )
   implicit none
 
   integer count(0:255)
-  character ( len = 80 ) :: file_name = 'chrpak_prb.f90'
+  character ( len = 80 ) :: file_name = 'chrpak_test.f90'
 
   write ( *, '(a)' ) ' '
   write ( *, '(a)' ) 'CH_COUNT_FILE_ADD_TEST'
@@ -2783,6 +2783,7 @@ subroutine test049 ( )
   integer bytes(4)
   integer i
   integer ios
+  integer itemp
   real ( kind = rk ) temp
   real ( kind = rk ) x(n)
 
@@ -2826,7 +2827,9 @@ subroutine test049 ( )
   write ( *, '(a)' ) ' '
   do i = 1, n
     temp = x(i)
-    call i4_byte_swap ( temp, bytes )
+    itemp = transfer ( temp, itemp )
+    call i4_byte_swap ( itemp, bytes )
+    temp = transfer ( itemp, temp )
     write ( *, '(g14.6)' ) temp
   end do
 
@@ -2839,7 +2842,9 @@ subroutine test049 ( )
   write ( *, '(a)' ) ' '
   do i = 1, n
     temp = x(i)
-    call i4_byte_swap ( temp, bytes )
+    itemp = transfer ( temp, itemp )
+    call i4_byte_swap ( itemp, bytes )
+    temp = transfer ( itemp, temp )
     write ( *, '(g14.6)' ) temp
   end do
 
@@ -2852,7 +2857,9 @@ subroutine test049 ( )
   write ( *, '(a)' ) ' '
   do i = 1, n
     temp = x(i)
-    call i4_byte_swap ( temp, bytes )
+    itemp = transfer ( temp, itemp )
+    call i4_byte_swap ( itemp, bytes )
+    temp = transfer ( itemp, temp )
     write ( *, '(g14.6)' ) temp
   end do
 
@@ -2865,7 +2872,9 @@ subroutine test049 ( )
   write ( *, '(a)' ) ' '
   do i = 1, n
     temp = x(i)
-    call i4_byte_swap ( temp, bytes )
+    itemp = transfer ( temp, itemp )
+    call i4_byte_swap ( itemp, bytes )
+    temp = transfer ( itemp, temp )
     write ( *, '(g14.6)' ) temp
   end do
 
