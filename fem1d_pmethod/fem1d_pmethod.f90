@@ -110,6 +110,7 @@ program main
   write ( *, '(a)' ) '  a weighted sum of orthogonal polynomials.'
   write ( *, '(a)' ) ' '
   write ( *, '(a,i8)' ) '  Highest degree polynomial to use is ', np
+  nprint = 10
   write ( *, '(a,i8)' ) '  Number of points to be used for output = ', nprint
 
   problem = 2
@@ -150,7 +151,6 @@ program main
 !
 !  Print out the solution, evaluated at each of the NPRINT points.
 !
-  nprint = 10
   call output ( alpha, beta, f, np, nprint )
 !
 !  Compare the computed and exact solutions.
