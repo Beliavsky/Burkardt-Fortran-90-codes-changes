@@ -2000,7 +2000,9 @@ subroutine mono_rank_grlex ( m, x, rank )
   ns = nm + m - 1
   ks = m - 1
 
-  xs(1) = x(1) + 1
+  if ( 1 <= ks ) then
+    xs(1) = x(1) + 1
+  end if
   do i = 2, ks
     xs(i) = xs(i-1) + x(i) + 1
   end do
