@@ -2339,14 +2339,16 @@ subroutine comp_to_ksub ( nc, kc, ac, ns, ks, as )
   integer ks
 
   integer ac(kc)
-  integer as(ks)
+  integer as(kc-1)
   integer i
   integer nc
   integer ns
 
   ns = nc + kc - 1
   ks = kc - 1
-  as(1) = ac(1) + 1
+  if ( 1 <= ks ) then
+    as(1) = ac(1) + 1
+  end if
   do i = 2, kc - 1
     as(i) = as(i-1) + ac(i) + 1
   end do
@@ -2812,14 +2814,16 @@ subroutine compnz_to_ksub ( nc, kc, ac, ns, ks, as )
   integer ks
 
   integer ac(kc)
-  integer as(ks)
+  integer as(kc-1)
   integer i
   integer nc
   integer ns
 
   ns = nc - 1
   ks = kc - 1
-  as(1) = ac(1)
+  if ( 1 <= ks ) then
+    as(1) = ac(1)
+  end if
   do i = 2, kc - 1
     as(i) = as(i-1) + ac(i)
   end do
@@ -16837,7 +16841,7 @@ subroutine ksub_to_comp ( ns, ks, as, nc, kc, ac )
   integer kc
   integer ks
 
-  integer ac(kc)
+  integer ac(ks+1)
   integer as(ks)
   integer i
   integer nc
@@ -16845,6 +16849,10 @@ subroutine ksub_to_comp ( ns, ks, as, nc, kc, ac )
 
   nc = ns - ks
   kc = ks + 1
+  if ( ks == 0 ) then
+    ac(1) = nc
+    return
+  end if
 
   ac(1) = as(1) - 1
   do i = 2, kc - 1;
@@ -16910,7 +16918,7 @@ subroutine ksub_to_compnz ( ns, ks, as, nc, kc, ac )
   integer kc
   integer ks
 
-  integer ac(kc)
+  integer ac(ks+1)
   integer as(ks)
   integer i
   integer nc
@@ -16918,6 +16926,10 @@ subroutine ksub_to_compnz ( ns, ks, as, nc, kc, ac )
 
   nc = ns + 1
   kc = ks + 1
+  if ( ks == 0 ) then
+    ac(1) = nc
+    return
+  end if
 
   ac(1) = as(1)
   do i = 2, kc - 1;
