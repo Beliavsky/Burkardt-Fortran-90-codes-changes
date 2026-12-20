@@ -138,7 +138,6 @@ subroutine test01 ( )
       area = r8_pi * rc * rc
       q = area * s
 
-      call disk01_monomial_integral ( e, exact )
 
       k = k + 1
       write ( *, '(3x,i2,3x,i2,2x,g14.6,2x,g14.6)' ) e(1), e(2), exact(k), q
