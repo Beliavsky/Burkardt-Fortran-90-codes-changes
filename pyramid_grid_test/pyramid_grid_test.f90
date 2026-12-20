@@ -114,10 +114,10 @@ subroutine test02 ( )
   write ( *, '(a)' ) '  grid with N+1 points along each edge.'
 
   n = 4
-  call r8_print ( n, '  Grid parameter N:' )
+  write ( *, '(a,2x,i8)' ) '  Grid parameter N:', n
 
   ng = pyramid_grid_size ( n )
-  call r8_print ( ng, '  Grid size NG:' )
+  write ( *, '(a,2x,i8)' ) '  Grid size NG:', ng
 
   allocate ( pg(1:3,1:ng) )
 
@@ -163,10 +163,10 @@ subroutine test03 ( )
   write ( *, '(a)' ) '  grid with N+1 points along each edge.'
 
   n = 5
-  call r8_print ( n, '  Grid parameter N:' )
+  write ( *, '(a,2x,i8)' ) '  Grid parameter N:', n
 
   ng = pyramid_grid_size ( n )
-  call r8_print ( ng, '  Grid size NG:' )
+  write ( *, '(a,2x,i8)' ) '  Grid size NG:', ng
 
   allocate ( pg(1:3,1:ng) )
 
