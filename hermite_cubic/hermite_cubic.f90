@@ -632,6 +632,8 @@ subroutine hermite_cubic_spline_integrate ( nn, xn, fn, dn, n, a, b, q )
   real ( kind = rk ) xn(nn)
 
   q(1:n) = 0.0D+00
+  i = 0
+  j = 0
 
   do ii = 1, n
 
@@ -751,6 +753,8 @@ subroutine hermite_cubic_spline_value ( nn, xn, fn, dn, n, x, f, d, s, t )
   real ( kind = rk ) t(n)
   real ( kind = rk ) x(n)
   real ( kind = rk ) xn(nn)
+
+  left = 0
 
   do i = 1, n
 
