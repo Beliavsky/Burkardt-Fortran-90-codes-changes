@@ -2708,6 +2708,8 @@ function refbsp ( xq, yq, iq )
     refbsp = yq
   else if ( iq == 3 ) then
     refbsp = xq - yq
+  else
+    refbsp = 0.0D+00
   end if
 
   return
