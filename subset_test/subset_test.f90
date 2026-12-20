@@ -3114,7 +3114,7 @@ subroutine diophantine_solution_minimize_test ( )
   integer a
   integer b
   integer c
-  integer r
+  integer ( kind = 8 ) r
   integer x
   integer y
 
@@ -3130,7 +3130,7 @@ subroutine diophantine_solution_minimize_test ( )
   x = 665499996
   y = 174456828
 
-  r = a * x + b * y - c
+  r = int ( a, kind = 8 ) * x + int ( b, kind = 8 ) * y - c
 
   write ( *, '(a)' ) ''
   write ( *, '(a)' ) '  Coefficients:'
@@ -3145,7 +3145,7 @@ subroutine diophantine_solution_minimize_test ( )
 
   call diophantine_solution_minimize ( a, b, x, y )
 
-  r = a * x + b * y - c
+  r = int ( a, kind = 8 ) * x + int ( b, kind = 8 ) * y - c
 
   write ( *, '(a)' ) ''
   write ( *, '(a)' ) '  The minimized solution:'
@@ -3157,7 +3157,7 @@ subroutine diophantine_solution_minimize_test ( )
   x = 15621
   y = 4092
 
-  r = a * x + b * y - c
+  r = int ( a, kind = 8 ) * x + int ( b, kind = 8 ) * y - c
 
   write ( *, '(a)' ) ''
   write ( *, '(a)' ) '  The minimal positive solution:'
@@ -9466,7 +9466,7 @@ subroutine pell_next_test ( )
 
       call pell_next ( d, x0, y0, x0, y0, x1, y1 )
 
-      r = x1**2 - d * y1**2
+      r = int ( x1, kind = 8 )**2 - d * int ( y1, kind = 8 )**2
 
       write ( *, '(2x,9x,3i9)' ) x1, y1, r
 
