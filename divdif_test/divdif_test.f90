@@ -255,6 +255,7 @@ subroutine test02 ( )
 
     call data_to_dif ( ntab, xtab, ytab, diftab )
 
+    err = 0.0D+00
     do j = 1, ntest
       call r8vec_even_select ( ntest, -1.0D+00, +1.0D+00, j, xtest )
       call dif_val ( ntab, xtab, diftab, xtest, ytest )
