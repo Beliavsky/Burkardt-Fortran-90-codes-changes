@@ -323,7 +323,7 @@ subroutine t_polynomial_test ( )
 
     allocate ( fx2(0:n) )
 
-    call t_polynomial ( 1, n, x, fx2 )
+    call t_polynomial ( 1, n, (/ x /), fx2 )
 
     write ( *, '(2x,i8,f8.4,2g14.6)' ) n, x, fx, fx2(n)
 
@@ -1438,7 +1438,7 @@ subroutine u_polynomial_test ( )
 
     allocate ( fx2(0:n) )
 
-    call u_polynomial ( 1, n, x, fx2 )
+    call u_polynomial ( 1, n, (/ x /), fx2 )
 
     write ( *, '(2x,i8,f8.4,2g14.6)' ) n, x, fx, fx2(n)
 
@@ -2071,7 +2071,7 @@ subroutine v_polynomial_test ( )
 
     allocate ( fx2(0:n) )
 
-    call v_polynomial ( 1, n, x, fx2 )
+    call v_polynomial ( 1, n, (/ x /), fx2 )
 
     write ( *, '(2x,i8,f8.4,2g14.6)' ) n, x, fx, fx2(n)
 
@@ -2643,7 +2643,7 @@ subroutine w_polynomial_test ( )
 
     allocate ( fx2(0:n) )
 
-    call w_polynomial ( 1, n, x, fx2 )
+    call w_polynomial ( 1, n, (/ x /), fx2 )
 
     write ( *, '(2x,i8,f8.4,2g14.6)' ) n, x, fx, fx2(n)
 
