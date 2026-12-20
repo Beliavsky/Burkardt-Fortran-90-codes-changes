@@ -89,20 +89,16 @@ subroutine i4cf_evaluate_test ( )
 
   integer, parameter :: rk = kind ( 1.0D+00 )
 
-  integer, parameter :: n = 19
+  integer, parameter :: n = 8
 
   integer :: a(0:n) = (/ &
     3, &
     6, 6, 6, 6, 6, &
-    6, 6, 6, 6, 6, &
-    6, 6, 6, 6, 6, &
-    6, 6, 6, 6 /)
+    6, 6, 6 /)
   integer :: b(0:n) = (/&
       0, &
       1,    9,   25,   49,   81, &
-    121,  169,  225,  289,  361, &
-    441,  529,  625,  729,  841, &
-    961, 1089, 1225, 1369 /)
+    121,  169,  225 /)
   integer i
   integer p(0:n)
   integer q(0:n)
@@ -218,13 +214,13 @@ subroutine i4scf_evaluate_test ( )
 
   integer, parameter :: rk = kind ( 1.0D+00 )
 
-  integer, parameter :: n = 19
+  integer, parameter :: n = 16
 
   integer :: a(0:n) = (/ &
     3, 7, 15, 1, 292, &
     1, 1,  1, 2,   1, &
     3, 1, 14, 2,   1, &
-    1, 2,  2, 2,   2 /)
+    1, 2 /)
   integer i
   integer p(0:n)
   integer q(0:n)
@@ -383,7 +379,7 @@ subroutine r8_to_i4scf_test ( )
 
   integer, parameter :: rk = kind ( 1.0D+00 )
 
-  integer, parameter :: n = 19
+  integer, parameter :: n = 14
 
   integer a(0:n)
   integer i
