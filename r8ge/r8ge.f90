@@ -2415,7 +2415,7 @@ subroutine r8ge_mu ( m, n, a_lu, trans, pivot, x, b )
 !
 !  B = U' * Z.
 !
-    do i = m, 1, -1
+    do i = min ( m, n ), 1, -1
       b(i+1:n) = b(i+1:n) + b(i) * a_lu(i,i+1:n)
       if ( i <= n ) then
         b(i) = b(i) * a_lu(i,i)
