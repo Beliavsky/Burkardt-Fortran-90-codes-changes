@@ -737,28 +737,28 @@ subroutine sgmga_point ( dim_num, level_weight, level_max, rule, growth, np, &
       allocate ( points(1:order) )
 
       if ( rule(dim) == 1 ) then
-        call clenshaw_curtis_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 2 ) then
-        call fejer2_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call fejer2_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 3 ) then
-        call patterson_lookup_points_np ( order_vec, np(dim), p(p_index), points )
+        call patterson_lookup_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 4 ) then
-        call legendre_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call legendre_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 5 ) then
-        call hermite_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call hermite_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 6 ) then
-        call gen_hermite_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call gen_hermite_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 7 ) then
-        call laguerre_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call laguerre_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 8 ) then
-        call gen_laguerre_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 9 ) then
-        call jacobi_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call jacobi_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 10 ) then
-        call hermite_genz_keister_lookup_points_np ( order_vec, np(dim), &
+        call hermite_genz_keister_lookup_points_np ( order, np(dim), &
           p(p_index), points )
       else if ( rule(dim) == 11 ) then
         write ( *, '(a)' ) ' '
@@ -1227,28 +1227,28 @@ subroutine sgmga_size ( dim_num, level_weight, level_max, rule, growth, &
       allocate ( points(1:order) )
 
       if ( rule(dim) == 1 ) then
-        call clenshaw_curtis_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 2 ) then
-        call fejer2_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call fejer2_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 3 ) then
-        call patterson_lookup_points_np ( order_vec, np(dim), p(p_index), points )
+        call patterson_lookup_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 4 ) then
-         call legendre_compute_points_np ( order_vec, np(dim), p(p_index), points )
+         call legendre_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 5 ) then
-        call hermite_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call hermite_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 6 ) then
-        call gen_hermite_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call gen_hermite_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 7 ) then
-        call laguerre_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call laguerre_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 8 ) then
-        call gen_laguerre_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 9 ) then
-        call jacobi_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call jacobi_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 10 ) then
-        call hermite_genz_keister_lookup_points_np ( order_vec, np(dim), &
+        call hermite_genz_keister_lookup_points_np ( order, np(dim), &
           p(p_index), points )
       else if ( rule(dim) == 11 ) then
         write ( *, '(a)' ) ' '
@@ -1745,28 +1745,28 @@ subroutine sgmga_unique_index ( dim_num, level_weight, level_max, rule, &
       allocate ( points(1:order) )
 
       if ( rule(dim) == 1 ) then
-        call clenshaw_curtis_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call clenshaw_curtis_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 2 ) then
-        call fejer2_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call fejer2_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 3 ) then
-        call patterson_lookup_points_np ( order_vec, np(dim), p(p_index), points )
+        call patterson_lookup_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 4 ) then
-        call legendre_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call legendre_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 5 ) then
-        call hermite_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call hermite_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 6 ) then
-        call gen_hermite_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call gen_hermite_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 7 ) then
-        call laguerre_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call laguerre_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 8 ) then
-        call gen_laguerre_compute_points_np ( order_vec, np(dim), p(p_index), &
+        call gen_laguerre_compute_points_np ( order, np(dim), p(p_index), &
           points )
       else if ( rule(dim) == 9 ) then
-        call jacobi_compute_points_np ( order_vec, np(dim), p(p_index), points )
+        call jacobi_compute_points_np ( order, np(dim), p(p_index), points )
       else if ( rule(dim) == 10 ) then
-        call hermite_genz_keister_lookup_points_np ( order_vec, np(dim), &
+        call hermite_genz_keister_lookup_points_np ( order, np(dim), &
           p(p_index), points )
       else if ( rule(dim) == 11 ) then
         write ( *, '(a)' ) ' '
