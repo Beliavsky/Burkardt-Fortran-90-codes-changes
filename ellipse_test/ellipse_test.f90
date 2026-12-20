@@ -226,7 +226,7 @@ subroutine ellipse_aspect_ratio_test ( )
   do i = 0, n
     b = real ( i, kind = rk ) / real ( n, kind = rk )
     e = ellipse_aspect_ratio ( a, b )
-    write ( *, '(  f5.1  f5.1  f10.6)' ) a, b, e
+    write ( *, '(  f5.1, f5.1, f10.6)' ) a, b, e
   end do
 
   return
@@ -272,7 +272,7 @@ subroutine ellipse_eccentricity_test ( )
   do i = 0, n
     b = real ( i, kind = rk ) / real ( n, kind = rk )
     e = ellipse_eccentricity ( a, b )
-    write ( *, '(  f5.1  f5.1  f10.6)' ) a, b, e
+    write ( *, '(  f5.1, f5.1, f10.6)' ) a, b, e
   end do
 
   return
@@ -318,7 +318,7 @@ subroutine ellipse_flattening_test ( )
   do i = 0, n
     b = real ( i, kind = rk ) / real ( n, kind = rk )
     e = ellipse_flattening ( a, b )
-    write ( *, '(  f5.1  f5.1  f10.6)' ) a, b, e
+    write ( *, '(  f5.1, f5.1, f10.6)' ) a, b, e
   end do
 
   return

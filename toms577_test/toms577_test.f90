@@ -308,7 +308,7 @@ subroutine rc_test2 ( )
   end do
 
   write ( *, '(a)' ) ''
-  write ( *, '(5xa,14x,a,17x,a)' ) 'X','From ARCTAN', 'From RC'
+  write ( *, '(5x,a,14x,a,17x,a)' ) 'X','From ARCTAN', 'From RC'
   write ( *, '(a)' ) ''
 
   do m = 1, 13

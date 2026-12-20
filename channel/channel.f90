@@ -2940,7 +2940,7 @@ subroutine setgrd (indx,insc,isotri,iwrite,long,maxeqn,mx,my, &
     write(*,*)'    I      INDX 1 & 2, INSC'
     write(*,*)' '
     do i = 1,np
-      write (*,'(2xi6,2x,i6,2x,i6,2x,i6)') i,indx(i,1:2),insc(i)
+      write (*,'(2x,i6,2x,i6,2x,i6,2x,i6)') i,indx(i,1:2),insc(i)
     end do
     write(*,*)' '
     write(*,*)'    IT    NODE(IT,1:6)'

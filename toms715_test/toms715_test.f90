@@ -636,8 +636,8 @@ subroutine dawtst ( )
   ' = ',I4,' **',F7.2)
  1025 FORMAT('1Special Tests'//)
  1030 FORMAT(7X,'Estimated loss of base',i3,' significant digits in'// &
-     8X'X',10X,'F(x)+F(-x)'/)
- 1031 FORMAT(3XF7.3,F16.2)
+     8X,'X',10X,'F(x)+F(-x)'/)
+ 1031 FORMAT(3X,F7.3,F16.2)
  1040 FORMAT(//' Test of special arguments'//)
  1041 FORMAT('  F(XMIN) = ',E24.17/)
  1050 FORMAT(' Test of Error Returns'///)
@@ -1605,7 +1605,7 @@ subroutine erftst ( )
   ' = ',I4,' **',F7.2)
  1025 FORMAT('1Special Tests'//)
  1030 FORMAT(7X,'Estimated loss of base',i3,'significant digits in'// &
-     3X'X',5X,'Erf(x)+Erf(-x)',3X,'Erf(x)+Erfc(x)-1', &
+     3X,'X',5X,'Erf(x)+Erf(-x)',3X,'Erf(x)+Erfc(x)-1', &
      3X,'Erfcx(x)-exp(x*x)*erfc(x)'/)
  1031 FORMAT(F7.3,3F16.2)
  1040 FORMAT(//' Test of special arguments'//)
@@ -2883,18 +2883,18 @@ subroutine j0test ( )
 !
  1000 FORMAT('1Test of J0(X) VS Taylor expansion'  //)
  1010 FORMAT(I7,' random arguments were tested from the interval ', &
-   1H(,F5.1,1H,,F5.1,1H)//)
+   '(',F5.1,',',F5.1,')'//)
  1011 FORMAT(' ABS(J0(X)) was larger',I6,' times', / &
    15X,' agreed',I6,' times, and'/ &
      11X,'was smaller',I6,' times.'//)
  1020 FORMAT(' There are',I4,' base',I4, &
   ' significant digits in a floating-point number.' //)
- 1021 FORMAT(' The maximum relative error of',E15.4,3H = ,I4,3H **, &
+ 1021 FORMAT(' The maximum relative error of',E15.4,' = ',I4,' **', &
     F7.2/4X,'occurred for X =',E13.6)
  1022 FORMAT(' The estimated loss of base',I4, &
     ' significant digits is',F7.2//)
  1023 FORMAT(' The root mean square relative error was',E15.4, &
-  3H = ,I4,3H **,F7.2)
+  ' = ',I4,' **',F7.2)
  1030 FORMAT('1Special Tests'//)
  1031 FORMAT(' Accuracy near zeros'//10X,'X',15X,'BESJ0(X)', &
   13X,'Loss of base',I3,' digits'/)
@@ -3187,18 +3187,18 @@ subroutine j1test ( )
  1000 FORMAT('1Test of J1(X) VS Maclaurin expansion'  //)
  1001 FORMAT('1Test of J1(X) VS local Taylor expansion'  //)
  1010 FORMAT(I7,' random arguments were tested from the interval ', &
-   1H(,F5.1,1H,,F5.1,1H)//)
+   '(',F5.1,',',F5.1,')'//)
  1011 FORMAT(' ABS(J1(X)) was larger',I6,' times', / &
    15X,' agreed',I6,' times, and'/ &
      11X,'was smaller',I6,' times.'//)
  1020 FORMAT(' There are',I4,' base',I4, &
   ' significant digits in a floating-point number.' //)
- 1021 FORMAT(' The maximum relative error of',E15.4,3H = ,I4,3H **, &
+ 1021 FORMAT(' The maximum relative error of',E15.4,' = ',I4,' **', &
     F7.2/4X,'occurred for X =',E13.6)
  1022 FORMAT(' The estimated loss of base',I4, &
     ' significant digits is',F7.2//)
  1023 FORMAT(' The root mean square relative error was',E15.4, &
-  3H = ,I4,3H **,F7.2)
+  ' = ',I4,' **',F7.2)
  1030 FORMAT('1Special Tests'//)
  1031 FORMAT(' Accuracy near zeros'//10X,'X',15X,'BESJ1(X)', &
   13X,'Loss of base',I3,' digits'/)
@@ -3970,18 +3970,18 @@ subroutine psitst ( )
  1001 FORMAT(' Test of PSI(X) vs (PSI(X/2)+PSI(X/2+1/2))/2 + ln(2)' &
    //)
  1010 FORMAT(I7,' random arguments were tested from the interval ', &
-   1H(,F5.1,1H,,F5.1,1H)//)
+   '(',F5.1,',',F5.1,')'//)
  1011 FORMAT(' ABS(PSI(X)) was larger',I6,' times', / &
    21X,' agreed',I6,' times, and'/ &
      17X,'was smaller',I6,' times.'//)
  1020 FORMAT(' There are',I4,' base',I4, &
   ' significant digits in a floating-point number.' //)
- 1021 FORMAT(' The maximum relative error of',E15.4,3H = ,I4,3H **, &
+ 1021 FORMAT(' The maximum relative error of',E15.4,' = ',I4,' **', &
     F7.2/4X,'occurred for X =',E13.6)
  1022 FORMAT(' The estimated loss of base',I4, &
     ' significant digits is',F7.2//)
  1023 FORMAT(' The root mean square relative error was',E15.4, &
-  3H = ,I4,3H **,F7.2)
+  ' = ',I4,' **',F7.2)
  1030 FORMAT('1Special Tests'//)
  1031 FORMAT(' Accuracy near positive zero'//' PSI(',E14.7,') = ', &
   E24.17/13X,'Loss of base',I3,' digits = ',F7.2/)
@@ -5969,22 +5969,22 @@ subroutine y0test ( )
   return
  1000 FORMAT('1Test of Y0(X) VS Multiplication Theorem'  //)
  1010 FORMAT(I7,' random arguments were tested from the interval ', &
-   1H(,F5.1,1H,,F5.1,1H)//)
+   '(',F5.1,',',F5.1,')'//)
  1011 FORMAT(' ABS(Y0(X)) was larger',I6,' times', / &
      15X,' agreed',I6,' times, and'/ &
      11X,'was smaller',I6,' times.'//)
  1020 FORMAT(' There are',I4,' base',I4, &
   ' significant digits in a floating-point number.' //)
- 1021 FORMAT(' The maximum relative error of',E15.4,3H = ,I4,3H **, &
+ 1021 FORMAT(' The maximum relative error of',E15.4,' = ',I4,' **', &
     F7.2/4X,'occurred for X =',E13.6)
  1022 FORMAT(' The estimated loss of base',I4, &
     ' significant digits is',F7.2//)
  1023 FORMAT(' The root mean square relative error was',E15.4, &
-  3H = ,I4,3H **,F7.2)
- 1024 FORMAT(' The maximum absolute error of',E15.4,3H = ,I4,3H **, &
+  ' = ',I4,' **',F7.2)
+ 1024 FORMAT(' The maximum absolute error of',E15.4,' = ',I4,' **', &
     F7.2/4X,'occurred for X =',E13.6)
  1025 FORMAT(' The root mean square absolute error was',E15.4, &
-  3H = ,I4,3H **,F7.2)
+  ' = ',I4,' **',F7.2)
  1030 FORMAT('1Special Tests'//)
  1031 FORMAT(' Accuracy near zeros'//10X,'X',15X,'BESY0(X)', &
   13X,'Loss of base',I3,' digits'/)
@@ -6265,22 +6265,22 @@ subroutine y1test ( )
 !
  1000 FORMAT('1Test of Y1(X) VS Multiplication Theorem'  //)
  1010 FORMAT(I7,' random arguments were tested from the interval ', &
-   1H(,F5.1,1H,,F5.1,1H)//)
+   '(',F5.1,',',F5.1,')'//)
  1011 FORMAT(' ABS(Y1(X)) was larger',I6,' times', / &
    15X,' agreed',I6,' times, and'/ &
      11X,'was smaller',I6,' times.'//)
  1020 FORMAT(' There are',I4,' base',I4, &
   ' significant digits in a floating-point number.' //)
- 1021 FORMAT(' The maximum relative error of',E15.4,3H = ,I4,3H **, &
+ 1021 FORMAT(' The maximum relative error of',E15.4,' = ',I4,' **', &
     F7.2/4X,'occurred for X =',E13.6)
  1022 FORMAT(' The estimated loss of base',I4, &
     ' significant digits is',F7.2//)
  1023 FORMAT(' The root mean square relative error was',E15.4, &
-  3H = ,I4,3H **,F7.2)
- 1024 FORMAT(' The maximum absolute error of',E15.4,3H = ,I4,3H **, &
+  ' = ',I4,' **',F7.2)
+ 1024 FORMAT(' The maximum absolute error of',E15.4,' = ',I4,' **', &
     F7.2/4X,'occurred for X =',E13.6)
  1025 FORMAT(' The root mean square absolute error was',E15.4, &
-  3H = ,I4,3H **,F7.2)
+  ' = ',I4,' **',F7.2)
  1030 FORMAT('1Special Tests'//)
  1031 FORMAT(' Accuracy near zeros'//10X,'X',15X,'BESY1(X)', &
   13X,'Loss of base',I3,' digits'/)
