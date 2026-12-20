@@ -324,7 +324,11 @@ subroutine test05 ( )
   integer lmax
   integer seed
 
-  lmax = binom ( n, k )
+  if ( i4_choose_check ( n, k ) ) then
+    lmax = binom ( n, k )
+  else
+    lmax = -1
+  end if
 
   write ( *, '(a)' ) ' '
   write ( *, '(a)' ) 'TEST05'
