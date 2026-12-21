@@ -380,7 +380,7 @@ subroutine mm_file_read ( input_unit, id, type, rep, field, symm, nrow, &
 
     backspace ( input_unit )
 
-    call mm_size_read ( input_unit, rep, symm, nrow, ncol, nnz )
+    call mm_size_read_file ( input_unit, rep, symm, nrow, ncol, nnz )
 
   end if
 !
