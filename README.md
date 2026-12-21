@@ -1,12 +1,12 @@
 # Corrections to John Burkardt's Fortran 90 codes
 
-This repository is a copy of [Burkardt-Fortran-90-codes](https://github.com/Beliavsky/Burkardt-Fortran-90-codes), an archive of [John Burkardt's Fortran 90 codes](https://people.sc.fsu.edu/~jburkardt/f_src/f_src.html), with corrections of bugs found by running the test programs. The archive itself is unchanged; this repository starts from its commit 76692c2 (20 February 2025) and adds 89 commits, one for each correction, so each can be read, tried and taken on its own.
+This repository is a copy of [Burkardt-Fortran-90-codes](https://github.com/Beliavsky/Burkardt-Fortran-90-codes), an archive of [John Burkardt's Fortran 90 codes](https://people.sc.fsu.edu/~jburkardt/f_src/f_src.html), with corrections of bugs found by running the test programs. The archive itself is unchanged; this repository starts from its commit 76692c2 (20 February 2025) and adds 94 commits, one for each correction, so each can be read, tried and taken on its own.
 
-- All the changes at once: [`76692c2...c2f3a8d`](../../compare/76692c2...c2f3a8d)
+- All the changes at once: [`76692c2...e53b7aa`](../../compare/76692c2...e53b7aa)
 - One change: the commit links below, or `git show HASH`
 - To apply one to another copy of the codes: `git format-patch -1 HASH`, then `git am` or `patch -p1`
 
-Only the directories needed are kept: the 105 codes with corrections, each with its test program (`foo` and `foo_test`), and 8 more that those test programs use (`test_interp`, `test_interp_2d`, `test_interp_nd`, `test_lls`, `test_triangulation`, `timestamp`, `toms886`, `toms886_test`), 218 directories in all, so each test program here builds from this repository alone; the script `foo_test.sh` in a test directory names the libraries it links with. The other directories of the archive have no changes; they are removed in commit [d92848a](../../commit/d92848a) and remain in the history.
+Only the directories needed are kept: the 109 codes with corrections, each with its test program (`foo` and `foo_test`), and 9 more that those test programs use (`rkf45`, `test_interp`, `test_interp_2d`, `test_interp_nd`, `test_lls`, `test_triangulation`, `timestamp`, `toms886`, `toms886_test`), 227 directories in all, so each test program here builds from this repository alone; the script `foo_test.sh` in a test directory names the libraries it links with. The other directories of the archive have no changes; they are removed in commit [d92848a](../../commit/d92848a) and remain in the history.
 
 The changes are kept as small as possible and in the style of the code around them: no modules, INTENT or other rewriting, only what each correction needs. Where a library has several copies of a routine (in other libraries or in test programs), all the copies are corrected in the same commit.
 
@@ -23,13 +23,13 @@ Each explanation cites the rule of the Fortran 2018 standard (ISO/IEC 1539-1:201
 
 ## The corrections
 
-About 850 test programs were run. They led to 89 corrections, which change 105 codes: a routine copied into several codes is corrected in all of them at once (dsvdc in eight, for example). By severity:
+About 850 test programs were run. They led to 94 corrections, which change 109 codes: a routine copied into several codes is corrected in all of them at once (dsvdc in eight, for example). By severity:
 
 | Severity | Meaning | Number |
 |---|---|---|
-| 1 | Wrong results, or a program that fails | 34 |
-| 2 | Works only by luck, or does not build with some compilers | 21 |
-| 3 | Not standard Fortran, but works with today's compilers | 34 |
+| 1 | Wrong results, or a program that fails | 36 |
+| 2 | Works only by luck, or does not build with some compilers | 23 |
+| 3 | Not standard Fortran, but works with today's compilers | 35 |
 
 ### 1. Wrong results, or a program that fails
 
@@ -171,6 +171,14 @@ The program prints wrong values, stops with an error, or does not compile.
 
   jdzo finds every zero below an estimated bound and merges them into ZO, N, M and P, but the bound gives up to 25 zeros more than NT (at NT = 569), so the merge wrote past the caller's NT-element arrays: jdzo_test's own comment says zo() damages p, and gfortran -fcheck=bounds stops at zo(10) with NT = 9. When an order J contributed no zeros, the merge loop still compared zoc(0), outside ZOC, which could put an undefined value among the zeros; and the trivial zero of J0' was stored from X before X was set. jdzo now merges into local arrays of 1400 elements (enough for NT up to 1300, now documented), skips the merge when no zeros were found, sets X = 0 for the trivial zero, and copies the first NT results. jdzo_test printed entries 2 to NT+1 of its NT-element arrays (the first entry is the trivial zero), so it now asks for NT+1 zeros; its output is unchanged. (F2018 9.5.3.3, 19.6.6.) Found by gfortran -fcheck=bounds.
 
+- **prob_test: cauchy_sample_test does not call cauchy_mean and cauchy_variance, which prob no longer has** ([a6f04fb](../../commit/a6f04fb); prob_test)
+
+  The Cauchy distribution has no mean and no variance, and prob has no CAUCHY_MEAN or CAUCHY_VARIANCE (the output stored with the test, from an older prob, prints a mean of 2 and a variance of 0.179769+309), so prob_test did not link: "undefined reference to cauchy_mean_". The two calls, the lines printing their results and the lines announcing them are removed; the sample mean and variance are still printed. (An external procedure that is referenced must be defined, F2018 15.5.1.) Found by sfort ("unknown subroutine").
+
+- **three_body_ode_test: call rkf45, the routine rkf45 has, not r8_rkf45** ([92d615d](../../commit/92d615d); three_body_ode_test)
+
+  THREE_BODY_ODE_RUN called R8_RKF45, which is defined nowhere: the library rkf45, which the test's script links, names its double precision integrator RKF45, with the same arguments. The test did not link: "undefined reference to r8_rkf45_". (An external procedure that is referenced must be defined, F2018 15.5.1.) Found by sfort ("unknown subroutine").
+
 ### 2. Works only by luck, or does not build with some compilers
 
 The code gives the right results with the compilers tried, but depends on something the standard leaves undefined (an array read past its end, a value kept between calls without SAVE, ...), or some compilers refuse it.
@@ -258,6 +266,14 @@ The code gives the right results with the compilers tried, but depends on someth
 - **subset_test: compute the residuals of diophantine_solution_minimize_test and pell_next_test in a wider integer** ([b931cd4](../../commit/b931cd4); subset_test)
 
   diophantine_solution_minimize_test computes r = a * x + b * y - c with A = 4096 and X = 665499996, and pell_next_test computes r = x1**2 - d * y1**2 with X1 up to 842401: both products overflow default INTEGER (gfortran -ftrapv stops), though the wrapped results happen to be the right residuals, 0 and 1. R is now INTEGER(KIND=8) in the first test and the terms are converted with int ( ..., kind = 8 ) in both; the printed values are unchanged. (F2018 7.1.4.) Found by gfortran -ftrapv.
+
+- **mm_io: mm_file_read calls mm_size_read_file, which exists, not mm_size_read** ([3f52ca1](../../commit/3f52ca1); mm_io)
+
+  MM_FILE_READ reads the size line either with MM_SIZE_READ_STRING or, after a BACKSPACE, with MM_SIZE_READ, which is defined nowhere; the comment above names MM_SIZE_READ_FILE, which has the same arguments. The branch is the ELSE of IF ( .TRUE. ), so it never runs and gfortran drops it, but ifx /Od does not: "unresolved external symbol MM_SIZE_READ", so no program using mm_io links with it. (An external procedure that is referenced must be defined, F2018 15.5.1.) Found by sfort ("unknown subroutine").
+
+- **spaeth: add data_d_print, which spaeth_test calls, from spaeth2** ([bef0a3d](../../commit/bef0a3d); spaeth)
+
+  TEST14 and TEST16 of spaeth_test call DATA_D_PRINT, which spaeth does not have (spaeth2 has it, and spaeth has DATA_I_PRINT, its INTEGER version). The calls are under IF ( DEBUG ) with DEBUG a .FALSE. named constant, so gfortran drops them, but ifx /Od does not link spaeth_test: "unresolved external symbol DATA_D_PRINT". DATA_D_PRINT is copied from spaeth2, with spaeth's REAL ( KIND = 8 ). (An external procedure that is referenced must be defined, F2018 15.5.1.) Found by sfort ("unknown subroutine").
 
 ### 3. Not standard Fortran, but works with today's compilers
 
@@ -398,6 +414,10 @@ The code breaks a rule of the Fortran standard, but no compiler we know of gives
 - **subset: ksub_random4 declares A(K), as documented** ([450b71c](../../commit/450b71c); subset)
 
   ksub_random4 ( n, k, a ) chooses K of N items and documents A(K), and subset_test passes an array of K, but it declared A(N): a dummy array longer than its actual argument (F2018 15.5.2.11), harmless because only A(1:K) is used. It now declares A(K), as ksub_random, ksub_random2 and ksub_random5 do. Found by sfort ("dummy array a has 5 elements, more than the 3 of its actual argument").
+
+- **mm_io_test: use mm_header_check as the function it is** ([e53b7aa](../../commit/e53b7aa); mm_io_test)
+
+  TEST01 called MM_HEADER_CHECK with CALL, but mm_io defines it as a LOGICAL function, and a function may only be referenced in an expression. Compilers that see the two files apart do not notice, and the result is just lost: the check never stopped the test. TEST01 now assigns it, as MM_FILE_READ does, and stops if the header is not valid; its output is unchanged. (A function reference is a primary in an expression; a subroutine is invoked by CALL, F2018 15.5.1.) Found by sfort ("mm_header_check is a function; use it in an expression, not with CALL").
 
 ## Found, but not changed
 
