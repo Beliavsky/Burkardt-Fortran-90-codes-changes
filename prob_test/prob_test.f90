@@ -2620,8 +2620,6 @@ subroutine cauchy_sample_test ( )
 
   write ( *, '(a)' ) ''
   write ( *, '(a)' ) 'CAUCHY_SAMPLE_test():'
-  write ( *, '(a)' ) '  CAUCHY_mean() computes the Cauchy mean;'
-  write ( *, '(a)' ) '  CAUCHY_variance() computes the Cauchy variance;'
   write ( *, '(a)' ) '  CAUCHY_sample() samples the Cauchy distribution.'
 
   a = 2.0D+00
@@ -2637,12 +2635,6 @@ subroutine cauchy_sample_test ( )
     write ( *, '(a)' ) '  The parameters are not legal.'
     return
   end if
-
-  call cauchy_mean ( a, b, mean )
-  call cauchy_variance ( a, b, variance )
-
-  write ( *, '(a,g14.6)' ) '  PDF mean =        ', mean
-  write ( *, '(a,g14.6)' ) '  PDF variance =    ', variance
 
   do i = 1, sample_num
     call cauchy_sample ( a, b, x(i) )
