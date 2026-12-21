@@ -23,7 +23,7 @@ Each explanation cites the rule of the Fortran 2018 standard (ISO/IEC 1539-1:201
 
 ## The corrections
 
-About 850 test programs were run; 105 codes needed at least one correction, 89 corrections in all:
+About 850 test programs were run. They led to 89 corrections, which change 105 codes: a routine copied into several codes is corrected in all of them at once (dsvdc in eight, for example). By severity:
 
 | Severity | Meaning | Number |
 |---|---|---|
