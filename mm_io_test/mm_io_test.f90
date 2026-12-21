@@ -144,6 +144,7 @@ subroutine test01 ( input_file )
 !
   implicit none
 
+  logical check
   character ( len = 80 ) comment
   integer nnz
   character ( len = 7 ) field
@@ -151,6 +152,7 @@ subroutine test01 ( input_file )
   character ( len = * ) :: input_file
   integer input_unit
   integer ios
+  logical mm_header_check
   integer ncol
   integer nrow
   character ( len = 10 ) rep
@@ -180,7 +182,14 @@ subroutine test01 ( input_file )
 
   call mm_header_read ( input_unit, id, type, rep, field, symm )
 
-  call mm_header_check ( id, type, rep, field, symm )
+  check = mm_header_check ( id, type, rep, field, symm )
+
+  if ( .not. check ) then
+    write ( *, '(a)' ) ' '
+    write ( *, '(a)' ) 'TEST01 - Fatal error!'
+    write ( *, '(a)' ) '  MM_HEADER_CHECK returned an error.'
+    stop
+  end if
 
   call mm_header_print ( input_file, id, type, rep, field, symm )
 
