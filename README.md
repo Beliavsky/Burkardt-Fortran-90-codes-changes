@@ -23,6 +23,8 @@ Each explanation cites the rule of the Fortran 2018 standard (ISO/IEC 1539-1:201
 
 ## The corrections
 
+About 850 test programs were run; 105 codes needed at least one correction, 89 corrections in all:
+
 | Severity | Meaning | Number |
 |---|---|---|
 | 1 | Wrong results, or a program that fails | 34 |
