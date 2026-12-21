@@ -1,8 +1,8 @@
 # Corrections to John Burkardt's Fortran 90 codes
 
-This repository is a copy of [Burkardt-Fortran-90-codes](https://github.com/Beliavsky/Burkardt-Fortran-90-codes), an archive of [John Burkardt's Fortran 90 codes](https://people.sc.fsu.edu/~jburkardt/f_src/f_src.html), with corrections of bugs found by running the test programs. The archive itself is unchanged; this repository starts from its commit 76692c2 (20 February 2025) and adds 88 commits, one for each correction, so each can be read, tried and taken on its own.
+This repository is a copy of [Burkardt-Fortran-90-codes](https://github.com/Beliavsky/Burkardt-Fortran-90-codes), an archive of [John Burkardt's Fortran 90 codes](https://people.sc.fsu.edu/~jburkardt/f_src/f_src.html), with corrections of bugs found by running the test programs. The archive itself is unchanged; this repository starts from its commit 76692c2 (20 February 2025) and adds 89 commits, one for each correction, so each can be read, tried and taken on its own.
 
-- All the changes at once: [`76692c2...b931cd4`](../../compare/76692c2...b931cd4)
+- All the changes at once: [`76692c2...c2f3a8d`](../../compare/76692c2...c2f3a8d)
 - One change: the commit links below, or `git show HASH`
 - To apply one to another copy of the codes: `git format-patch -1 HASH`, then `git am` or `patch -p1`
 
@@ -25,7 +25,7 @@ Each explanation cites the rule of the Fortran 2018 standard (ISO/IEC 1539-1:201
 
 | Severity | Meaning | Number |
 |---|---|---|
-| 1 | Wrong results, or a program that fails | 33 |
+| 1 | Wrong results, or a program that fails | 34 |
 | 2 | Works only by luck, or does not build with some compilers | 21 |
 | 3 | Not standard Fortran, but works with today's compilers | 34 |
 
@@ -164,6 +164,10 @@ The program prints wrong values, stops with an error, or does not compile.
 - **subset: dec_to_rat drops digits of the mantissa that would make 10^(-EXPONENT) overflow** ([ac94bdb](../../commit/ac94bdb); subset)
 
   dec_to_rat ( mantissa, exponent, rat_top, rat_bot ) formed RAT_BOT = 10**(-EXPONENT) in default INTEGER, which overflows for EXPONENT <= -10; rat_to_dec gives such exponents for most fractions (-48/411 becomes -1167883211 * 10^-10), so dec_to_rat_test and rat_to_dec_test, which convert random fractions there and back, printed a wrong RAT_BOT on most runs. Such a value has no exact rational form in default INTEGERs, so dec_to_rat now drops the last digits of the mantissa until 10^(-EXPONENT) fits (-48/411 gives -116788321/1000000000), and its documentation says the result is then an approximation; results that fitted before are unchanged. (F2018 7.1.4.) Found by sfort ("INTEGER overflow").
+
+- **special_functions: jdzo stores the zeros it finds in work arrays and returns the first NT** ([c2f3a8d](../../commit/c2f3a8d); special_functions, special_functions_test)
+
+  jdzo finds every zero below an estimated bound and merges them into ZO, N, M and P, but the bound gives up to 25 zeros more than NT (at NT = 569), so the merge wrote past the caller's NT-element arrays: jdzo_test's own comment says zo() damages p, and gfortran -fcheck=bounds stops at zo(10) with NT = 9. When an order J contributed no zeros, the merge loop still compared zoc(0), outside ZOC, which could put an undefined value among the zeros; and the trivial zero of J0' was stored from X before X was set. jdzo now merges into local arrays of 1400 elements (enough for NT up to 1300, now documented), skips the merge when no zeros were found, sets X = 0 for the trivial zero, and copies the first NT results. jdzo_test printed entries 2 to NT+1 of its NT-element arrays (the first entry is the trivial zero), so it now asks for NT+1 zeros; its output is unchanged. (F2018 9.5.3.3, 19.6.6.) Found by gfortran -fcheck=bounds.
 
 ### 2. Works only by luck, or does not build with some compilers
 
