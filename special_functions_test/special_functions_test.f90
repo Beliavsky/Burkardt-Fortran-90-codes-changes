@@ -880,14 +880,14 @@ subroutine jdzo_test ( )
   integer k
   integer k0
   integer ks
-  integer m(nt)
-  integer n(nt)
-  character ( len = 4 ) p(nt)
+  integer m(nt+1)
+  integer n(nt+1)
+  character ( len = 4 ) p(nt+1)
 !
-!  It seems that zo() goes slightly out of bounds, and
-!  damages the first entry of p.
+!  The first zero jdzo() returns is the trivial one, x = 0:
+!  the table prints the next NT, so NT+1 are needed.
 !
-  real ( kind = rk8 ) zo(nt)
+  real ( kind = rk8 ) zo(nt+1)
 
   write ( *, '(a)' ) ' '
   write ( *, '(a)' ) 'jdzo_test():'
@@ -895,7 +895,7 @@ subroutine jdzo_test ( )
   write ( *, '(a)' ) '  Jn and Jn''.'
 
   write ( *, '(a,i4)' ) '  Number of zeros = ', nt
-  call jdzo ( nt, n, m, p, zo )
+  call jdzo ( nt + 1, n, m, p, zo )
   write ( *, '(a)' ) ' '
   ks = nt / 101 + 1
 

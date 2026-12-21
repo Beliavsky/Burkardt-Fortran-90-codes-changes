@@ -16053,7 +16053,7 @@ subroutine jdzo ( nt, n, m, p, zo )
 !
 !  Parameters:
 !
-!    Input, integer NT, the number of zeros.
+!    Input, integer NT, the number of zeros, at most 1300.
 !
 !    Output, integer N(*), the  order of Jn(x) or Jn'(x) associated
 !    with the L-th zero.
@@ -16087,11 +16087,14 @@ subroutine jdzo ( nt, n, m, p, zo )
   integer m(nt)
   integer m1(70)
   integer mm
+  integer mw(1400)
   integer n(nt)
   integer n1(70)
   integer nm
+  integer nw(1400)
   character ( len = 4 ) p(nt)
   character ( len = 4 ) p1(70)
+  character ( len = 4 ) pw(1400)
   real ( kind = rk8 ) x
   real ( kind = rk8 ) x0
   real ( kind = rk8 ) x1
@@ -16099,6 +16102,7 @@ subroutine jdzo ( nt, n, m, p, zo )
   real ( kind = rk8 ) xm
   real ( kind = rk8 ) zo(nt)
   real ( kind = rk8 ) zoc(70)
+  real ( kind = rk8 ) zow(1400)
 
   if ( nt < 600 ) then
     xm = -1.0D+00 + 2.248485D+00 * real ( nt, kind = rk8 ) ** 0.5D+00 &
@@ -16134,6 +16138,7 @@ subroutine jdzo ( nt, n, m, p, zo )
           m1(l1) = j - 1
         end if
         p1(l1) = 'TE'
+        x = 0.0D+00
         zoc(l1) = x
 
         if ( i <= 15 ) then
@@ -16224,38 +16229,47 @@ subroutine jdzo ( nt, n, m, p, zo )
 
     do
 
+      if ( l1 == 0 ) then
+        exit
+      end if
+
       if ( l0 == 0 ) then
         do k = 1, l
-          zo(k) = zoc(k)
-          n(k) = n1(k)
-          m(k) = m1(k)
-          p(k) = p1(k)
+          zow(k) = zoc(k)
+          nw(k) = n1(k)
+          mw(k) = m1(k)
+          pw(k) = p1(k)
         end do
         l1 = 0
       else if ( l0 /= 0 ) then
-        if ( zoc(l1) .le. zo(l0) ) then
-          zo(l0+l1) = zo(l0)
-          n(l0+l1) = n(l0)
-          m(l0+l1) = m(l0)
-          p(l0+l1) = p(l0)
+        if ( zoc(l1) .le. zow(l0) ) then
+          zow(l0+l1) = zow(l0)
+          nw(l0+l1) = nw(l0)
+          mw(l0+l1) = mw(l0)
+          pw(l0+l1) = pw(l0)
           l0 = l0 - 1
         else
-          zo(l0+l1) = zoc(l1)
-          n(l0+l1) = n1(l1)
-          m(l0+l1) = m1(l1)
-          p(l0+l1) = p1(l1)
+          zow(l0+l1) = zoc(l1)
+          nw(l0+l1) = n1(l1)
+          mw(l0+l1) = m1(l1)
+          pw(l0+l1) = p1(l1)
           l1 = l1 - 1
         end if
-      end if
-
-      if ( l1 == 0 ) then
-        exit
       end if
 
     end do
 
     l0 = l2
 
+  end do
+!
+!  The merge may find more zeros than NT: return the first NT.
+!
+  do k = 1, min ( nt, l0 )
+    zo(k) = zow(k)
+    n(k) = nw(k)
+    m(k) = mw(k)
+    p(k) = pw(k)
   end do
 
   return
