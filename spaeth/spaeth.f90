@@ -883,6 +883,61 @@ subroutine cluster_d_print ( m, n, x, j1, j2, z )
 
   return
 end
+subroutine data_d_print ( m, n, x, title )
+
+!*****************************************************************************80
+!
+!! DATA_D_PRINT prints a real data set.
+!
+!  Discussion:
+!
+!    The data set can be thought of as a real M by N array.
+!
+!    Each row of the array corresponds to one data "item".
+!
+!  Licensing:
+!
+!    This code is distributed under the MIT license.
+!
+!  Modified:
+!
+!    29 April 2002
+!
+!  Author:
+!
+!    John Burkardt
+!
+!  Parameters:
+!
+!    Input, integer M, the number of data items.
+!
+!    Input, integer N, the dimension of each data item.
+!
+!    Input, real ( kind = 8 ) X(M,N), the data values.
+!
+!    Input, character ( len = * ) TITLE, an optional title.
+!
+  implicit none
+
+  integer m
+  integer n
+
+  character ( len = * ) title
+  real ( kind = 8 ) x(m,n)
+
+  if ( 0 < len_trim ( title ) ) then
+    write ( *, '(a)' ) ' '
+    write ( *, '(a)' ) trim ( title )
+  end if
+
+  write ( *, '(a)' ) ' '
+  write ( *, '(a,i6)' ) '  The number of data items is M =        ', m
+  write ( *, '(a,i6)' ) '  The dimension of the data items is N = ', n
+
+  call r8mat_print ( m, n, x, ' ' )
+
+  return
+end
 subroutine data_d_read ( file_name, m, n, x )
 
 !*****************************************************************************80
