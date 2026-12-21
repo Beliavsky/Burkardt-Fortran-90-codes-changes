@@ -131,7 +131,7 @@ subroutine three_body_ode_run ( )
             + real (            step, kind = rk ) * t_stop ) &
             / real ( step_num,        kind = rk )
 
-    call r8_rkf45 ( three_body_deriv, neqn, y, yp, t, t_out, relerr, abserr, flag )
+    call rkf45 ( three_body_deriv, neqn, y, yp, t, t_out, relerr, abserr, flag )
 
     if ( abs ( flag ) /= 2 ) then
       write ( *, '(a)' ) ' '
