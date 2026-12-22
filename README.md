@@ -2,11 +2,11 @@
 
 This repository is a copy of [Burkardt-Fortran-90-codes](https://github.com/Beliavsky/Burkardt-Fortran-90-codes), an archive of [John Burkardt's Fortran 90 codes](https://people.sc.fsu.edu/~jburkardt/f_src/f_src.html), with corrections of bugs found by running the test programs. The archive itself is unchanged; this repository starts from its commit 76692c2 (20 February 2025) and adds 94 commits, one for each correction, so each can be read, tried and taken on its own.
 
-- All the changes at once: [`76692c2...e53b7aa`](../../compare/76692c2...e53b7aa)
+- All the changes at once: [`76692c2...50c937e`](../../compare/76692c2...50c937e)
 - One change: the commit links below, or `git show HASH`
 - To apply one to another copy of the codes: `git format-patch -1 HASH`, then `git am` or `patch -p1`
 
-Only the directories needed are kept: the 109 codes with corrections, each with its test program (`foo` and `foo_test`), and 9 more that those test programs use (`rkf45`, `test_interp`, `test_interp_2d`, `test_interp_nd`, `test_lls`, `test_triangulation`, `timestamp`, `toms886`, `toms886_test`), 227 directories in all, so each test program here builds from this repository alone; the script `foo_test.sh` in a test directory names the libraries it links with. The other directories of the archive have no changes; they are removed in commit [d92848a](../../commit/d92848a) and remain in the history.
+Only the directories needed are kept: the 110 codes with corrections, each with its test program (`foo` and `foo_test`), and 9 more that those test programs use (`rkf45`, `test_interp`, `test_interp_2d`, `test_interp_nd`, `test_lls`, `test_triangulation`, `timestamp`, `toms886`, `toms886_test`), 229 directories in all, so each test program here builds from this repository alone; the script `foo_test.sh` in a test directory names the libraries it links with. The other directories of the archive have no changes; they are removed in commit [d92848a](../../commit/d92848a) and remain in the history.
 
 The changes are kept as small as possible and in the style of the code around them: no modules, INTENT or other rewriting, only what each correction needs. Where a library has several copies of a routine (in other libraries or in test programs), all the copies are corrected in the same commit.
 
@@ -23,13 +23,13 @@ Each explanation cites the rule of the Fortran 2018 standard (ISO/IEC 1539-1:201
 
 ## The corrections
 
-About 850 test programs were run. They led to 94 corrections, which change 109 codes: a routine copied into several codes is corrected in all of them at once (dsvdc in eight, for example). By severity:
+About 850 test programs were run. They led to 95 corrections, which change 110 codes: a routine copied into several codes is corrected in all of them at once (dsvdc in eight, for example). By severity:
 
 | Severity | Meaning | Number |
 |---|---|---|
 | 1 | Wrong results, or a program that fails | 36 |
 | 2 | Works only by luck, or does not build with some compilers | 23 |
-| 3 | Not standard Fortran, but works with today's compilers | 35 |
+| 3 | Not standard Fortran, but works with today's compilers | 36 |
 
 ### 1. Wrong results, or a program that fails
 
@@ -418,6 +418,10 @@ The code breaks a rule of the Fortran standard, but no compiler we know of gives
 - **mm_io_test: use mm_header_check as the function it is** ([e53b7aa](../../commit/e53b7aa); mm_io_test)
 
   TEST01 called MM_HEADER_CHECK with CALL, but mm_io defines it as a LOGICAL function, and a function may only be referenced in an expression. Compilers that see the two files apart do not notice, and the result is just lost: the check never stopped the test. TEST01 now assigns it, as MM_FILE_READ does, and stops if the header is not valid; its output is unchanged. (A function reference is a primary in an expression; a subroutine is invoked by CALL, F2018 15.5.1.) Found by sfort ("mm_header_check is a function; use it in an expression, not with CALL").
+
+- **fem2d_heat: pass K_COEF and RHS arrays of one element, as their dummies are** ([50c937e](../../commit/50c937e); fem2d_heat)
+
+  ASSEMBLE_HEAT called K_COEF and RHS, the routines the user supplies (fem2d_heat_test has them), with the scalars K_VALUE and RHS_VALUE for their dummy arrays K(NODE_NUM) and F(NODE_NUM), with NODE_NUM = 1. A scalar that is not an array element cannot be passed for a dummy array; compilers that see the two files apart do not notice. They are now arrays of one element. The results are the same. (F2018 15.5.2.4.) Found by sfort ("argument k of k_coef must be an array of rank 1"), with the library and its test compiled together.
 
 ## Found, but not changed
 
