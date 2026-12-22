@@ -801,14 +801,14 @@ subroutine assemble_heat ( node_num, node_xy, node_condition, &
   real ( kind = rk ), dimension(node_num) :: f
   integer i
   integer j
-  real ( kind = rk ) k_value
+  real ( kind = rk ) k_value(1)
   integer node_condition(node_num)
   real ( kind = rk ), dimension(2,node_num) :: node_xy
   real ( kind = rk ) phys_xy(2,quad_num)
   integer quad
   real ( kind = rk ), dimension(quad_num) :: quad_w
   real ( kind = rk ), dimension(2,quad_num) :: quad_xy
-  real ( kind = rk ) :: rhs_value
+  real ( kind = rk ) :: rhs_value(1)
   real ( kind = rk ), dimension (2,3) :: t3
   real ( kind = rk ), dimension (2,6) :: t6
   integer test
@@ -864,7 +864,7 @@ subroutine assemble_heat ( node_num, node_xy, node_condition, &
 
         call basis_11_t6 ( t6, test, phys_xy(1:2,quad), bi, dbidx, dbidy )
 
-        f(i) = f(i) + w(quad) * rhs_value * bi
+        f(i) = f(i) + w(quad) * rhs_value(1) * bi
 !
 !  Consider the BASIS-th basis function, which is used to form the
 !  value of the solution function.
@@ -876,7 +876,7 @@ subroutine assemble_heat ( node_num, node_xy, node_condition, &
           call basis_11_t6 ( t6, basis, phys_xy(1:2,quad), bj, dbjdx, dbjdy )
 
           a(i-j+2*ib+1,j) = a(i-j+2*ib+1,j) &
-            + w(quad) * ( dbidx * dbjdx + dbidy * dbjdy + k_value * bj * bi )
+            + w(quad) * ( dbidx * dbjdx + dbidy * dbjdy + k_value(1) * bj * bi )
 
         end do
 
